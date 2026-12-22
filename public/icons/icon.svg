@@ -20,7 +20,7 @@
   <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#goldStroke)" stroke-width="4" stroke-opacity="0.72" />
   <rect x="46" y="46" width="420" height="420" rx="74" fill="none" stroke="#d4af72" stroke-width="1.5" stroke-opacity="0.22" />
 
-  <text x="256" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="214" font-weight="500" letter-spacing="-6" fill="url(#goldText)">90</text>
-  <line x1="168" y1="340" x2="344" y2="340" stroke="#d4af72" stroke-width="2" stroke-opacity="0.5" />
-  <text x="256" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="38" font-weight="600" letter-spacing="16" fill="#d4af72" fill-opacity="0.9">FORM</text>
+  <text x="256" y="286" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="188" font-weight="500" letter-spacing="4" fill="url(#goldText)">MF</text>
+  <line x1="156" y1="336" x2="356" y2="336" stroke="#d4af72" stroke-width="2" stroke-opacity="0.5" />
+  <text x="256" y="388" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="34" font-weight="600" letter-spacing="8" fill="#d4af72" fill-opacity="0.92">myFitness</text>
 </svg>

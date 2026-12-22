@@ -107,6 +107,16 @@ class Store {
         }
       }
 
+      // Non-destructive v5 -> v6 migration: rename app branding to myFitness (keep Sheet name unchanged)
+      if ((parsed.schemaVersion || 1) < 6) {
+        merged.meta.brandName = 'myFitness';
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore storage write errors
+        }
+      }
+
       return merged;
     } catch {
       return createDefaultPlan();

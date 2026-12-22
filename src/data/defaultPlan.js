@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 export const DEFAULT_START_DATE = '2027-01-04';
 
 import { createDefaultWorkoutPlan } from './defaultWorkout.js';
@@ -15,7 +15,7 @@ export function createDefaultPlan() {
   return {
     schemaVersion: SCHEMA_VERSION,
     meta: {
-      brandName: 'FORM 90',
+      brandName: 'myFitness',
       phaseTitle: 'Phase 1',
       phaseSubtitle: 'Fat Loss · Muscle Retention · Liver Health',
       startDate: DEFAULT_START_DATE,

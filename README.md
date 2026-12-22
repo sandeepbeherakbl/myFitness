@@ -1,4 +1,4 @@
-# FORM 90 — Physique Transformation Studio
+# myFitness — Physique Transformation Studio
 
 Personal dynamic fitness, nutrition, and liver-health tracker built with **Vite + vanilla JavaScript** in a dark obsidian and champagne-gold editorial aesthetic.
 

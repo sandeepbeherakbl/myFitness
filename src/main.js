@@ -388,7 +388,7 @@ function mountShell() {
 
       <aside class="sidebar" id="appSidebar">
         <div class="brand">
-          <div class="brand-mark">90</div>
+          <div class="brand-mark" style="font-size:16px; letter-spacing:0.06em;">MF</div>
           <div>
             <div class="brand-title" id="brandTitle">${esc(state.meta.brandName)}</div>
             <div class="brand-sub" id="brandSub">${esc(state.meta.phaseTitle)} Studio</div>
@@ -491,6 +491,9 @@ function updateShellUI() {
   document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === activeView);
   });
+
+  const brandTitle = document.getElementById('brandTitle');
+  if (brandTitle) brandTitle.textContent = state.meta.brandName;
 
   const phaseDayText = document.getElementById('phaseDayText');
   if (phaseDayText) {
@@ -1029,7 +1032,7 @@ document.addEventListener('click', (e) => {
       deferredInstallPrompt.prompt();
       deferredInstallPrompt.userChoice.then((choice) => {
         if (choice.outcome === 'accepted') {
-          pushToast('FORM 90 installed to your device!');
+          pushToast('myFitness installed to your device!');
         }
         deferredInstallPrompt = null;
         updateShellUI();
@@ -1328,7 +1331,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   updateShellUI();
-  pushToast('FORM 90 added to your home screen.');
+  pushToast('myFitness added to your home screen.');
 });
 
 // Register Service Worker in production builds for offline-first gym access

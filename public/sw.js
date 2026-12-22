@@ -1,4 +1,4 @@
-const CACHE_NAME = 'form90-pwa-v1';
+const CACHE_NAME = 'myfitness-pwa-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -80,3 +80,4 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
