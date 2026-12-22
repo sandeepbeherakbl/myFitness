@@ -43,7 +43,16 @@ import {
 
 const appEl = document.getElementById('app');
 
-let activeView = 'dashboard';
+let deferredInstallPrompt = null;
+const isStandalonePWA =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true);
+
+// Honor home-screen shortcut hashes like /#diet or /#workout
+const initialHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+let activeView = ['dashboard', 'diet', 'rotation', 'recipes', 'protocol', 'workout', 'settings'].includes(initialHash)
+  ? initialHash
+  : 'dashboard';
 let dietFilter = 'all';
 let workoutSubTab = 'session';
 let workoutDayIndex = null;
@@ -419,6 +428,10 @@ function mountShell() {
             </div>
           </div>
 
+          <button type="button" class="btn btn-sm btn-gold" id="installAppBtn" data-action="install-pwa" style="width:100%; margin-top:10px; display:none;">
+            ${icons.download(13)} Install App
+          </button>
+
           <button type="button" class="autosave-pill" data-action="nav" data-view="settings" style="width:100%; text-align:left; cursor:pointer;" title="Configure Google Sheets sync">
             <span class="autosave-dot" id="syncDot"></span>
             <span id="syncText">Auto-saved locally</span>
@@ -512,6 +525,11 @@ function updateShellUI() {
   const routinePill = document.getElementById('topbarRoutinePill');
   if (routinePill) {
     routinePill.innerHTML = `${icons.moon(12)} ${esc(state.baseline.wakeUp)} – ${esc(state.baseline.bedtime)}`;
+  }
+
+  const installBtn = document.getElementById('installAppBtn');
+  if (installBtn) {
+    installBtn.style.display = deferredInstallPrompt && !isStandalonePWA ? 'inline-flex' : 'none';
   }
 
   const syncDot = document.getElementById('syncDot');
@@ -1003,6 +1021,21 @@ document.addEventListener('click', (e) => {
         .catch(() => pushToast('Open google-sheets/Code.gs in your project to copy it.'));
       break;
 
+    case 'install-pwa':
+      if (!deferredInstallPrompt) {
+        pushToast('On iPhone Safari, tap Share → Add to Home Screen.');
+        break;
+      }
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then((choice) => {
+        if (choice.outcome === 'accepted') {
+          pushToast('FORM 90 installed to your device!');
+        }
+        deferredInstallPrompt = null;
+        updateShellUI();
+      });
+      break;
+
     case 'close-modal':
       stopRestTimer();
       activeModal = null;
@@ -1284,6 +1317,28 @@ document.addEventListener('keydown', (e) => {
     e.target.click();
   }
 });
+
+// PWA Install Prompt listener
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updateShellUI();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  updateShellUI();
+  pushToast('FORM 90 added to your home screen.');
+});
+
+// Register Service Worker in production builds for offline-first gym access
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((err) => {
+      console.warn('SW registration failed:', err);
+    });
+  });
+}
 
 // Initial render
 renderApp();

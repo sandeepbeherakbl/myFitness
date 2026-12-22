@@ -1941,7 +1941,7 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 18px 22px 24px;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 22px calc(24px + env(safe-area-inset-bottom, 0px));
   animation: fadeIn 0.22s ease;
 }
 

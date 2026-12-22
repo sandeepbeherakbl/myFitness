@@ -34,3 +34,4 @@ npm run preview
 2. Paste the contents of `google-sheets/Code.gs` and save.
 3. Click **Deploy → New deployment → Web app** (*Execute as:* **Me**, *Who has access:* **Anyone**).
 4. Paste the `/exec` URL into **Plan Settings → Google Sheets Integration**, save, test, and push.
+
