@@ -23,6 +23,7 @@ import { renderProtocolView } from './views/protocolView.js';
 import { renderWorkoutView } from './views/workoutView.js';
 import { renderSettingsView } from './views/settingsView.js';
 import { renderLiveGymMode, formatClock } from './views/gymModeView.js';
+import { renderStoryPosterModal, exportStoryPosterPNG } from './views/storyPoster.js';
 import { playRestChime } from './utils/analytics.js';
 import {
   getSheetsConfig,
@@ -59,6 +60,7 @@ let workoutDayIndex = null;
 let heatmapMode = 'all';
 let prExerciseId = null;
 let prMetric = 'est1RM';
+let storyTheme = 'obsidian';
 let selectedDate = getTodayISO();
 let sidebarOpen = false;
 let activeModal = null; // { type: 'detail' | 'meal' | 'measurement' | 'confirm' | 'exDetail' | 'exEditor', payload }
@@ -371,6 +373,13 @@ function renderModalRoot() {
     root.innerHTML = renderMealEditorModal(activeModal.payload.meal, activeModal.payload.isNew);
   } else if (activeModal.type === 'measurement') {
     root.innerHTML = renderMeasurementModal(selectedDate);
+  } else if (activeModal.type === 'story') {
+    const html = renderStoryPosterModal(store.state, selectedDate, storyTheme);
+    if (root.querySelector('.sp-poster')) {
+      morphChildren(root, html);
+    } else {
+      root.innerHTML = html;
+    }
   } else if (activeModal.type === 'confirm') {
     root.innerHTML = renderConfirmModal(activeModal.payload);
   }
@@ -695,6 +704,25 @@ document.addEventListener('click', (e) => {
       renderApp({ forceReplace: true });
       break;
     }
+
+    case 'open-story-poster':
+      activeModal = { type: 'story', payload: null };
+      renderModalRoot();
+      break;
+
+    case 'set-story-theme':
+      storyTheme = target.dataset.theme || 'obsidian';
+      renderModalRoot();
+      break;
+
+    case 'download-story-png':
+      exportStoryPosterPNG(store.state, selectedDate, storyTheme)
+        .then((mode) => {
+          if (mode === 'shared') pushToast('Story poster ready to post on Instagram!');
+          else if (mode === 'downloaded') pushToast('Saved 1080×1920 Story PNG — ready to post!');
+        })
+        .catch(() => pushToast('Could not export story image.'));
+      break;
 
     case 'open-meal-detail':
       activeModal = { type: 'detail', payload: { mealId: target.dataset.mealId } };

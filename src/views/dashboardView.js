@@ -157,6 +157,10 @@ export function renderDashboardView(state, selectedDate, heatmapMode = 'all') {
         <button type="button" class="btn" style="border-color:var(--gold-line); color:var(--gold-light);" data-action="nav" data-view="workout">
           ${icons.dumbbell(14)} Workout Plan
         </button>
+
+        <button type="button" class="btn" style="border-color:var(--sage-line); color:#b8dfc3; background:var(--sage-dim);" data-action="open-story-poster">
+          ${icons.sparkles(14)} Day-End Story
+        </button>
       </div>
     </div>
 

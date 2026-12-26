@@ -2368,6 +2368,347 @@
   }
 }
 
+/* ---------- Day-End Instagram Story Poster Popup (Single Frame, No Scroll) ---------- */
+.sp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: rgba(5, 6, 8, 0.76);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.sp-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.sp-poster {
+  position: relative;
+  height: min(calc(100dvh - 122px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 660px);
+  width: auto;
+  aspect-ratio: 9 / 16;
+  max-width: calc(100vw - 28px);
+  border-radius: 26px;
+  border: 1.5px solid;
+  padding: 20px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.92);
+}
+
+.sp-inner-frame {
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px;
+  border: 1px solid;
+  pointer-events: none;
+}
+
+.sp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-brand {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.sp-kicker {
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.sp-achieved-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.sp-date {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-kcal-block {
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 12px 12px;
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-ring-wrap {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  display: grid;
+  place-items: center;
+}
+
+.sp-ring-svg {
+  width: 98px;
+  height: 98px;
+  transform: rotate(-90deg);
+}
+
+.sp-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-kcal-num {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-kcal-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+
+.sp-macros {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sp-block-title {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 1px;
+}
+
+.sp-macro-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 48px;
+  gap: 5px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+}
+
+.sp-macro-lbl {
+  opacity: 0.72;
+}
+
+.sp-macro-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+
+.sp-macro-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.sp-macro-val {
+  text-align: right;
+  font-weight: 600;
+}
+
+.sp-macro-val small {
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.sp-gym-block {
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 12px 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-gym-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.sp-gym-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.08;
+  margin-top: 2px;
+}
+
+.sp-gym-pct {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sp-gym-track {
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.sp-gym-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.sp-gym-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.sp-mini-lbl {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+
+.sp-mini-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sp-pr-pill {
+  margin-top: 9px;
+  text-align: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sp-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-trio-tile {
+  border: 1px solid;
+  border-radius: 13px;
+  padding: 9px 6px;
+  text-align: center;
+}
+
+.sp-trio-val {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.sp-footer {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-themes {
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(16, 18, 22, 0.88);
+  border: 1px solid var(--border-strong);
+}
+
+.sp-theme-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.sp-theme-btn.active {
+  background: var(--gold-dim);
+  color: var(--gold-light);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+
+.sp-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 @media (max-width: 720px) {
   .macro-hero {
     grid-template-columns: 1fr;

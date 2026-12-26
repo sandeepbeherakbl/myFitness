@@ -245,6 +245,9 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
           <h3 class="card-title" style="font-size:24px;">Strength Exercises</h3>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" style="border-color:var(--sage-line); color:#b8dfc3; background:var(--sage-dim);" data-action="open-story-poster">
+            ${icons.sparkles(14)} Day-End Story
+          </button>
           <button type="button" class="btn btn-sm" style="border-color:var(--gold-line); color:var(--gold-light);" data-action="gym-start" data-day-index="${day.dayIndex}">
             ${icons.flame(14)} Start Live Gym Mode
           </button>
