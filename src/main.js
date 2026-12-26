@@ -445,6 +445,7 @@ function mountShell() {
             <button type="button" class="menu-btn" data-action="toggle-sidebar" aria-label="Open menu">
               ${icons.menu(18)}
             </button>
+            <div class="mobile-brand-chip" data-action="nav" data-view="dashboard" aria-label="myFitness Home">MF</div>
 
             <div class="date-stepper">
               <button type="button" class="date-step-btn" data-action="step-date" data-days="-1" title="Previous day" aria-label="Previous day">
@@ -461,14 +462,38 @@ function mountShell() {
 
           <div class="topbar-right">
             <span class="pill pill-gold mono btn-label-hide-sm" id="topbarRoutinePill"></span>
-            <button type="button" class="btn btn-sm btn-gold" data-action="new-meal">
-              ${icons.plus(14)} <span class="btn-label-hide-sm">Add Meal</span>
+            <button type="button" class="btn btn-sm btn-gold topbar-add-btn" data-action="new-meal" aria-label="Add Meal">
+              ${icons.plus(15)} <span class="btn-label-hide-sm">Add Meal</span>
             </button>
           </div>
         </header>
 
         <main class="view-container" id="viewContainer"></main>
       </div>
+
+      <!-- Native Mobile Bottom Tab Bar (visible <= 900px) -->
+      <nav class="mobile-bottom-nav no-print" id="mobileBottomNav" aria-label="Mobile navigation">
+        <button type="button" class="mob-tab" data-action="nav" data-view="dashboard">
+          <span class="mob-tab-icon">${icons.dashboard(20)}</span>
+          <span class="mob-tab-lbl">Home</span>
+        </button>
+        <button type="button" class="mob-tab" data-action="nav" data-view="diet">
+          <span class="mob-tab-icon">${icons.book(20)}</span>
+          <span class="mob-tab-lbl">Diet</span>
+        </button>
+        <button type="button" class="mob-tab mob-tab-accent" data-action="nav" data-view="workout">
+          <span class="mob-tab-icon">${icons.dumbbell(20)}</span>
+          <span class="mob-tab-lbl">Gym</span>
+        </button>
+        <button type="button" class="mob-tab" data-action="nav" data-view="protocol">
+          <span class="mob-tab-icon">${icons.shield(20)}</span>
+          <span class="mob-tab-lbl">Health</span>
+        </button>
+        <button type="button" class="mob-tab" data-action="toggle-sidebar" data-mob-more>
+          <span class="mob-tab-icon">${icons.menu(20)}</span>
+          <span class="mob-tab-lbl">More</span>
+        </button>
+      </nav>
     </div>
   `;
   shellMounted = true;
@@ -491,6 +516,15 @@ function updateShellUI() {
   document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === activeView);
   });
+
+  const moreViews = new Set(['rotation', 'recipes', 'settings']);
+  document.querySelectorAll('.mob-tab[data-view]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === activeView);
+  });
+  const moreBtn = document.querySelector('.mob-tab[data-mob-more]');
+  if (moreBtn) {
+    moreBtn.classList.toggle('active', moreViews.has(activeView) || sidebarOpen);
+  }
 
   const brandTitle = document.getElementById('brandTitle');
   if (brandTitle) brandTitle.textContent = state.meta.brandName;

@@ -2209,6 +2209,165 @@
   }
 }
 
+/* ---------- Native Mobile App Polish (Bottom Sheets, Swipe Strips, Touch Feel) ---------- */
+@media (max-width: 900px) {
+  .btn:active,
+  .diet-card:active,
+  .pillar-next-row:active,
+  .quick-nav-card:active,
+  .check-item:active,
+  .rule-row:active,
+  .day-pill:active,
+  .filter-pill:active {
+    transform: scale(0.975);
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .toast-stack {
+    left: 14px;
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    align-items: stretch;
+  }
+
+  .toast {
+    justify-content: space-between;
+  }
+
+  /* Smooth single-row horizontal swipe strips */
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pill {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .day-pill-strip {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  .day-pill-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .day-pill {
+    min-width: 64px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Native iOS / Android Bottom-Sheet Modals */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 0 0;
+  }
+
+  .modal-panel {
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: 26px 26px 0 0;
+    padding: 12px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    animation: sheetSlideUp 0.3s var(--ease-luxury);
+    overscroll-behavior-y: contain;
+  }
+
+  .modal-panel::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    margin: 2px auto 14px;
+  }
+
+  .modal-head {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .diet-card {
+    padding: 16px 16px;
+    border-radius: 16px;
+  }
+
+  .diet-card-title {
+    font-size: 21px;
+  }
+
+  .diet-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .summary-strip-item {
+    padding: 12px 13px;
+  }
+
+  .pillar-mini-stats {
+    gap: 8px;
+    padding: 10px 11px;
+  }
+
+  .pillar-mini-val {
+    font-size: 13px;
+  }
+
+  .ring-wrap,
+  .ring-svg {
+    width: 176px;
+    height: 176px;
+  }
+
+  .ring-value {
+    font-size: 36px;
+  }
+
+  .check-circle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn {
+    min-height: 40px;
+  }
+
+  .btn-sm {
+    min-height: 34px;
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 720px) {
   .macro-hero {
     grid-template-columns: 1fr;
