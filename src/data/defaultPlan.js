@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 export const DEFAULT_START_DATE = '2027-01-04';
 
 import { createDefaultWorkoutPlan } from './defaultWorkout.js';

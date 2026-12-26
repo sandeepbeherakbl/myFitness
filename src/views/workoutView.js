@@ -154,7 +154,7 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--text-muted);">
-            <span>${icons.clock(12)} ${esc(workout.meta.gymTiming)}</span>
+            <span>${icons.clock(12)} ${esc(workout.meta.gymTiming)}${day.absFocus ? ` · <strong style="color:var(--slate-blue);">Abs: ${esc(day.absFocus)}</strong>` : ''}</span>
             <span>Warm-up: <strong class="mono" style="color:var(--text-secondary);">${warmupDoneCount}/${workout.warmup.length}</strong> · Mobility: <strong class="mono" style="color:var(--text-secondary);">${mobilityDoneCount}/${workout.postureMobility.length}</strong></span>
           </div>
         </div>
@@ -190,7 +190,9 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
             data-action="toggle-cardio"
           >
             <div style="text-align:left;">
-              <div class="card-label" style="color:${log.cardioDone ? 'var(--sage)' : 'var(--gold)'};">Cardio Finisher · ${esc(day.cardio.intensity)}</div>
+              <div class="card-label" style="color:${log.cardioDone ? 'var(--sage)' : day.cardio.isHIIT ? 'var(--bronze)' : 'var(--gold)'};">
+                ${day.cardio.isHIIT ? 'HIIT Cardio' : 'Cardio Finisher'} · ${esc(day.cardio.intensity)}
+              </div>
               <div style="font-size:15px; font-weight:600; color:var(--text-primary); margin-top:2px;">${esc(day.cardio.name)}</div>
               <div class="mono" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">${esc(day.cardio.duration)}</div>
             </div>
@@ -198,6 +200,43 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
           </button>
         </div>
       </section>
+
+      ${day.cardio.stages?.length ? `
+        <section class="card ${day.cardio.isHIIT ? 'card-gold' : ''}" style="margin-bottom:22px;">
+          <div class="card-header" style="margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="card-label">${day.cardio.isHIIT ? 'Interval Breakdown · ~8/10 Effort' : 'Session Breakdown'}</div>
+              <h3 class="card-title" style="font-size:21px;">${esc(day.cardio.name)} (${esc(day.cardio.duration)})</h3>
+            </div>
+            ${day.cardio.isHIIT ? `<span class="pill pill-nonveg">HIIT</span>` : `<span class="pill pill-blue">${esc(day.cardio.intensity)}</span>`}
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="lux-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Duration</th>
+                  <th>Rounds</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${day.cardio.stages
+                  .map(
+                    (st) => `
+                  <tr>
+                    <td>${esc(st.stage)}</td>
+                    <td class="mono" style="color:var(--gold-light);">${esc(st.duration)}</td>
+                    <td class="mono">${esc(st.rounds)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+          ${day.cardio.note ? `<p style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">${esc(day.cardio.note)}</p>` : ''}
+        </section>
+      ` : ''}
 
       <!-- Exercises Toolbar -->
       <div class="timeline-toolbar no-print">
@@ -378,8 +417,13 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
                 <div style="font-size:15px; font-weight:600; color:var(--text-primary);">${esc(d.title)}</div>
 
                 <div class="rotation-slot-row">
+                  <span class="rotation-slot-label">Abs</span>
+                  <span class="mono" style="font-size:12px; color:${d.absFocus ? 'var(--slate-blue)' : 'var(--text-muted)'};">${esc(d.absFocus || '—')}</span>
+                </div>
+
+                <div class="rotation-slot-row">
                   <span class="rotation-slot-label">Cardio</span>
-                  <span style="font-size:12.5px; color:var(--text-secondary); text-align:right;">${esc(d.cardio.name)}</span>
+                  <span style="font-size:12.5px; color:${d.cardio.isHIIT ? 'var(--gold-light)' : 'var(--text-secondary)'}; text-align:right;">${esc(d.cardio.name)}</span>
                 </div>
 
                 <div class="rotation-slot-row">
@@ -396,18 +440,83 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
           .join('')}
       </div>
 
-      <div class="card" style="margin-top:24px;">
-        <div class="card-header">
-          <div>
-            <div class="card-label">Complete Cardio Programme</div>
-            <h2 class="card-title">Treadmill Starting Settings</h2>
+      <section class="tables-two-col" style="margin-top:24px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-label">Effort Scale &amp; Weekly Rule</div>
+              <h2 class="card-title">Cardio Intensity Guide</h2>
+            </div>
+            <span class="pill pill-nonveg">HIIT + Steady</span>
           </div>
-          <span class="pill pill-blue">Heart Health</span>
+          ${workout.cardioIntensityGuide?.length ? `
+            <table class="lux-table" style="margin-bottom:12px;">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Effort</th>
+                  <th>Scheduled On</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${workout.cardioIntensityGuide
+                  .map(
+                    (g) => `
+                  <tr>
+                    <td>${esc(g.level)}</td>
+                    <td class="mono" style="color:var(--gold-light);">${esc(g.effort)}</td>
+                    <td>${esc(g.use)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          ` : ''}
+          <ul class="highlight-list" style="margin-top:0;">
+            ${workout.treadmillSettings.map((t) => `<li>${esc(t)}</li>`).join('')}
+          </ul>
         </div>
-        <ul class="highlight-list" style="margin-top:0;">
-          ${workout.treadmillSettings.map((t) => `<li>${esc(t)}</li>`).join('')}
-        </ul>
-      </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-label">Dedicated Core Split</div>
+              <h2 class="card-title">Abs Programme &amp; Rules</h2>
+            </div>
+            <span class="pill pill-blue">3× Weekly</span>
+          </div>
+          ${workout.absProgramme?.length ? `
+            <table class="lux-table" style="margin-bottom:12px;">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Focus</th>
+                  <th>Exercises</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${workout.absProgramme
+                  .map(
+                    (a) => `
+                  <tr>
+                    <td>${esc(a.day)}</td>
+                    <td style="color:var(--slate-blue);">${esc(a.focus)}</td>
+                    <td style="font-size:12px;">${esc(a.exercises)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          ` : ''}
+          ${workout.absRules?.length ? `
+            <ul class="highlight-list" style="margin-top:0;">
+              ${workout.absRules.map((r) => `<li>${esc(r)}</li>`).join('')}
+            </ul>
+          ` : ''}
+        </div>
+      </section>
     `;
   } else if (activeSubTab === 'mobility') {
     bodyHTML = `

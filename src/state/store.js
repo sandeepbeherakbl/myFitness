@@ -117,6 +117,18 @@ class Store {
         }
       }
 
+      // Non-destructive v6 -> v7 migration: refresh workout plan with HIIT cardio, expanded Abs & 6-month table
+      if ((parsed.schemaVersion || 1) < 7) {
+        const curWeek = merged.workout?.meta?.currentWeek || 1;
+        merged.workout = def.workout;
+        merged.workout.meta.currentWeek = curWeek;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore storage write errors
+        }
+      }
+
       return merged;
     } catch {
       return createDefaultPlan();
