@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myfitness-pwa-v6';
+const CACHE_NAME = 'myfitness-pwa-v7';
 const CORE_ASSETS = [
   '/',
   '/index.html',

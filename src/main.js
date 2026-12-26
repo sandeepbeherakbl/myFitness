@@ -529,70 +529,69 @@ function updateShellUI() {
   const brandTitle = document.getElementById('brandTitle');
   if (brandTitle) brandTitle.textContent = state.meta.brandName;
 
+  const setText = (el, val) => {
+    if (el && el.textContent !== val) el.textContent = val;
+  };
+
   const phaseDayText = document.getElementById('phaseDayText');
-  if (phaseDayText) {
-    phaseDayText.textContent = isPreStart
-      ? `T−${daysUntilStart}d`
-      : `Day ${displayDay}/${state.meta.durationDays}`;
-  }
+  setText(phaseDayText, isPreStart ? `T−${daysUntilStart}d` : `Day ${displayDay}/${state.meta.durationDays}`);
 
   const phaseTrackFill = document.getElementById('phaseTrackFill');
-  if (phaseTrackFill) phaseTrackFill.style.width = `${progressPct.toFixed(1)}%`;
+  const nextWidth = `${progressPct.toFixed(1)}%`;
+  if (phaseTrackFill && phaseTrackFill.style.width !== nextWidth) {
+    phaseTrackFill.style.width = nextWidth;
+  }
 
   const phasePctText = document.getElementById('phasePctText');
-  if (phasePctText) {
-    phasePctText.textContent = isPreStart
-      ? `Starts ${formatDateShort(state.meta.startDate)}`
-      : `${Math.round(progressPct)}% elapsed`;
-  }
+  setText(phasePctText, isPreStart ? `Starts ${formatDateShort(state.meta.startDate)}` : `${Math.round(progressPct)}% elapsed`);
 
   const phaseReviewText = document.getElementById('phaseReviewText');
-  if (phaseReviewText) {
-    phaseReviewText.textContent = isPreStart
-      ? 'Pre-launch'
-      : `Review Day ${Math.min(nextReviewDay, state.meta.durationDays)}`;
-  }
+  setText(phaseReviewText, isPreStart ? 'Pre-launch' : `Review Day ${Math.min(nextReviewDay, state.meta.durationDays)}`);
 
   const dateDisplay = document.getElementById('topbarDateDisplay');
-  if (dateDisplay) dateDisplay.textContent = `${formatDateShort(selectedDate)}${isToday ? ' · Today' : ''}`;
+  setText(dateDisplay, `${formatDateShort(selectedDate)}${isToday ? ' · Today' : ''}`);
 
   const todayBtn = document.getElementById('topbarTodayBtn');
-  if (todayBtn) todayBtn.style.display = isToday ? 'none' : '';
+  const todayDisp = isToday ? 'none' : '';
+  if (todayBtn && todayBtn.style.display !== todayDisp) todayBtn.style.display = todayDisp;
 
   const routinePill = document.getElementById('topbarRoutinePill');
-  if (routinePill) {
-    routinePill.innerHTML = `${icons.moon(12)} ${esc(state.baseline.wakeUp)} – ${esc(state.baseline.bedtime)}`;
+  const routineKey = `${state.baseline.wakeUp} – ${state.baseline.bedtime}`;
+  if (routinePill && routinePill.dataset.routine !== routineKey) {
+    routinePill.dataset.routine = routineKey;
+    routinePill.innerHTML = `${icons.moon(12)} ${esc(routineKey)}`;
   }
 
   const installBtn = document.getElementById('installAppBtn');
-  if (installBtn) {
-    installBtn.style.display = deferredInstallPrompt && !isStandalonePWA ? 'inline-flex' : 'none';
-  }
+  const installDisp = deferredInstallPrompt && !isStandalonePWA ? 'inline-flex' : 'none';
+  if (installBtn && installBtn.style.display !== installDisp) installBtn.style.display = installDisp;
 
   const syncDot = document.getElementById('syncDot');
   const syncText = document.getElementById('syncText');
   if (syncDot && syncText) {
+    let dotBg = 'var(--sage)';
+    let dotShadow = '0 0 8px rgba(127, 166, 143, 0.7)';
+    let label = 'Auto-saved locally';
     if (sheetsStatus.state === 'syncing') {
-      syncDot.style.background = 'var(--gold)';
-      syncDot.style.boxShadow = '0 0 8px rgba(212, 175, 114, 0.8)';
-      syncText.textContent = 'Syncing to Sheets…';
+      dotBg = 'var(--gold)';
+      dotShadow = '0 0 8px rgba(212, 175, 114, 0.8)';
+      label = 'Syncing to Sheets…';
     } else if (sheetsStatus.state === 'error') {
-      syncDot.style.background = 'var(--danger)';
-      syncDot.style.boxShadow = '0 0 8px rgba(201, 111, 107, 0.8)';
-      syncText.textContent = 'Sheets sync error';
+      dotBg = 'var(--danger)';
+      dotShadow = '0 0 8px rgba(201, 111, 107, 0.8)';
+      label = 'Sheets sync error';
     } else if (sheetsConfig.webAppUrl) {
-      syncDot.style.background = 'var(--sage)';
-      syncDot.style.boxShadow = '0 0 8px rgba(127, 166, 143, 0.7)';
-      syncText.textContent = 'Synced with Google Sheets';
-    } else {
-      syncDot.style.background = 'var(--sage)';
-      syncDot.style.boxShadow = '0 0 8px rgba(127, 166, 143, 0.7)';
-      syncText.textContent = 'Auto-saved locally';
+      label = 'Synced with Google Sheets';
     }
+    if (syncDot.style.background !== dotBg) syncDot.style.background = dotBg;
+    if (syncDot.style.boxShadow !== dotShadow) syncDot.style.boxShadow = dotShadow;
+    setText(syncText, label);
   }
 }
 
-function renderApp({ animateView = false } = {}) {
+let lastWorkoutSubTab = workoutSubTab;
+
+function renderApp({ forceReplace = false } = {}) {
   const state = store.state;
   // Ensure day log exists for selected date so rotation seeds properly
   store.getDayLog(selectedDate);
@@ -613,12 +612,15 @@ function renderApp({ animateView = false } = {}) {
   else if (activeView === 'settings') viewHTML = renderSettingsView(state, sheetsConfig, sheetsStatus);
 
   const viewChanged = activeView !== lastRenderedView;
-  if (viewChanged || animateView) {
+  const subTabChanged = activeView === 'workout' && workoutSubTab !== lastWorkoutSubTab;
+
+  if (viewChanged || subTabChanged || forceReplace) {
     viewEl.innerHTML = viewHTML;
-    viewEl.classList.remove('view-enter');
-    void viewEl.offsetWidth;
-    viewEl.classList.add('view-enter');
     lastRenderedView = activeView;
+    lastWorkoutSubTab = workoutSubTab;
+    if (viewChanged && window.scrollY > 0) {
+      window.scrollTo(0, 0);
+    }
   } else {
     morphChildren(viewEl, viewHTML);
   }
@@ -648,12 +650,14 @@ document.addEventListener('click', (e) => {
   const action = target.dataset.action;
 
   switch (action) {
-    case 'nav':
-      activeView = target.dataset.view;
+    case 'nav': {
+      const nextView = target.dataset.view;
+      if (nextView === activeView && !sidebarOpen) break;
+      activeView = nextView;
       sidebarOpen = false;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       renderApp();
       break;
+    }
 
     case 'toggle-sidebar':
       sidebarOpen = !sidebarOpen;
@@ -684,10 +688,13 @@ document.addEventListener('click', (e) => {
       store.toggleOfficeDay(selectedDate);
       break;
 
-    case 'set-diet-filter':
-      dietFilter = target.dataset.filter || 'all';
-      renderApp();
+    case 'set-diet-filter': {
+      const nextFilter = target.dataset.filter || 'all';
+      if (nextFilter === dietFilter) break;
+      dietFilter = nextFilter;
+      renderApp({ forceReplace: true });
       break;
+    }
 
     case 'open-meal-detail':
       activeModal = { type: 'detail', payload: { mealId: target.dataset.mealId } };
@@ -823,15 +830,21 @@ document.addEventListener('click', (e) => {
       break;
     }
 
-    case 'set-workout-tab':
-      workoutSubTab = target.dataset.tab || 'session';
+    case 'set-workout-tab': {
+      const nextTab = target.dataset.tab || 'session';
+      if (nextTab === workoutSubTab) break;
+      workoutSubTab = nextTab;
       renderApp();
       break;
+    }
 
-    case 'select-workout-day':
-      workoutDayIndex = Number(target.dataset.dayIndex);
-      renderApp();
+    case 'select-workout-day': {
+      const nextDay = Number(target.dataset.dayIndex);
+      if (nextDay === workoutDayIndex) break;
+      workoutDayIndex = nextDay;
+      renderApp({ forceReplace: true });
       break;
+    }
 
     case 'jump-workout-day':
       workoutDayIndex = Number(target.dataset.dayIndex);
