@@ -4,53 +4,61 @@ import {
   clamp,
   formatDateLong,
   formatNumber,
-  computeDailyTotals,
-  diffDaysISO
+  computeDailyTotals
 } from '../utils/helpers.js';
 import { computeHeatmapData } from '../utils/analytics.js';
 
 const THEMES = {
   obsidian: {
-    label: 'Obsidian',
-    bgTop: '#1d1912',
-    bgMid: '#0d0f13',
-    bgBot: '#07080a',
-    cardBg: 'rgba(255,255,255,0.035)',
-    border: 'rgba(212,175,114,0.34)',
-    accent: '#D4AF72',
-    accentLight: '#F0DCAD',
-    secondary: '#7FA68F',
-    text: '#F4F1EA',
-    muted: '#9C988F',
-    badgeBg: 'rgba(212,175,114,0.16)'
+    label: 'Gold',
+    bgImg: '/images/bg-obsidian.svg',
+    scrimTop: 'rgba(10, 9, 7, 0.34)',
+    scrimMid: 'rgba(9, 10, 12, 0.56)',
+    scrimBot: 'rgba(5, 6, 8, 0.92)',
+    glassBg: 'rgba(12, 13, 16, 0.44)',
+    border: 'rgba(231, 207, 160, 0.42)',
+    accent: '#E2B96F',
+    accentLight: '#F9E8BE',
+    accentGlow: 'rgba(212, 175, 114, 0.42)',
+    secondary: '#93D4AC',
+    text: '#F7F4ED',
+    muted: 'rgba(235, 229, 216, 0.68)',
+    crestBg: 'linear-gradient(155deg, rgba(231, 207, 160, 0.24), rgba(14, 13, 10, 0.72))',
+    stampBg: 'rgba(212, 175, 114, 0.22)'
   },
   emerald: {
     label: 'Emerald',
-    bgTop: '#10221a',
-    bgMid: '#0b1210',
-    bgBot: '#060908',
-    cardBg: 'rgba(127,166,143,0.06)',
-    border: 'rgba(127,166,143,0.38)',
-    accent: '#88C19B',
-    accentLight: '#CBEBD4',
-    secondary: '#D4AF72',
-    text: '#F2F5F2',
-    muted: '#93A699',
-    badgeBg: 'rgba(127,166,143,0.18)'
+    bgImg: '/images/bg-emerald.svg',
+    scrimTop: 'rgba(6, 15, 11, 0.34)',
+    scrimMid: 'rgba(5, 11, 8, 0.58)',
+    scrimBot: 'rgba(3, 7, 5, 0.93)',
+    glassBg: 'rgba(8, 16, 12, 0.46)',
+    border: 'rgba(136, 209, 164, 0.42)',
+    accent: '#7BD49D',
+    accentLight: '#D0F5DC',
+    accentGlow: 'rgba(123, 212, 157, 0.42)',
+    secondary: '#E7CFA0',
+    text: '#F2F7F4',
+    muted: 'rgba(215, 232, 222, 0.68)',
+    crestBg: 'linear-gradient(155deg, rgba(123, 212, 157, 0.26), rgba(8, 17, 12, 0.75))',
+    stampBg: 'rgba(123, 212, 157, 0.2)'
   },
-  ivory: {
-    label: 'Ivory',
-    bgTop: '#FAF6EE',
-    bgMid: '#F3ECE0',
-    bgBot: '#E9DFCE',
-    cardBg: 'rgba(20,18,14,0.045)',
-    border: 'rgba(168,132,68,0.38)',
-    accent: '#9E7532',
-    accentLight: '#6F501C',
-    secondary: '#3D6B52',
-    text: '#171512',
-    muted: '#6B655B',
-    badgeBg: 'rgba(158,117,50,0.14)'
+  amber: {
+    label: 'Amber',
+    bgImg: '/images/bg-amber.svg',
+    scrimTop: 'rgba(22, 10, 7, 0.32)',
+    scrimMid: 'rgba(13, 8, 7, 0.56)',
+    scrimBot: 'rgba(7, 4, 4, 0.93)',
+    glassBg: 'rgba(18, 9, 7, 0.46)',
+    border: 'rgba(244, 152, 94, 0.44)',
+    accent: '#F49456',
+    accentLight: '#FFD5B5',
+    accentGlow: 'rgba(244, 148, 86, 0.45)',
+    secondary: '#F4C982',
+    text: '#FAF3EE',
+    muted: 'rgba(240, 220, 208, 0.68)',
+    crestBg: 'linear-gradient(155deg, rgba(244, 148, 86, 0.26), rgba(20, 9, 7, 0.76))',
+    stampBg: 'rgba(244, 148, 86, 0.22)'
   }
 };
 
@@ -67,20 +75,9 @@ export function gatherStoryStats(state, selectedDate) {
   const wPct = wTotal ? Math.round((wDone / wTotal) * 100) : (wLog.cardioDone ? 100 : 0);
 
   const kcalPct = clamp(Math.round((totals.logged.kcal / Math.max(1, targets.calories)) * 100), 0, 100);
-  const waterL = Number(((dLog.waterMl || 0) / 1000).toFixed(2));
-  const waterGoalL = Number(targets.waterGoalL || 3);
-  const liverDone = Object.keys(dLog.liverChecks || {}).length;
-  const liverTotal = state.liverRules?.length || 10;
   const steps = Number(wLog.steps || 0);
-  const stepsGoal = state.workout?.meta?.stepsGoal || 10000;
-
   const hm = computeHeatmapData(state, selectedDate, 'all');
-  const rawDay = diffDaysISO(state.meta.startDate, selectedDate) + 1;
-  const dayBadge = rawDay <= 0
-    ? `PRE-LAUNCH · T−${1 - rawDay}D`
-    : `DAY ${rawDay} OF ${state.meta.durationDays}`;
 
-  // Count PRs set on this exact date
   let prsToday = 0;
   Object.values(state.exerciseLogHistory || {}).forEach((hist) => {
     if (!Array.isArray(hist) || hist.length < 2) return;
@@ -98,22 +95,14 @@ export function gatherStoryStats(state, selectedDate) {
 
   return {
     dateLabel: formatDateLong(selectedDate).toUpperCase(),
-    dayBadge,
     stampText,
     brand: state.meta.brandName || 'myFitness',
-    phase: state.meta.phaseTitle || 'Phase 1',
     totals,
     targets,
     kcalPct,
-    waterL,
-    waterGoalL,
-    liverDone,
-    liverTotal,
     steps,
-    stepsGoal,
-    workoutTitle: wDay ? wDay.title : 'Workout',
+    workoutTitle: wDay ? wDay.title : 'Training',
     cardioLabel: wDay ? `${wDay.cardio.duration}${wLog.cardioDone ? ' ✓' : ''}` : '—',
-    cardioDone: Boolean(wLog.cardioDone),
     isRecovery: Boolean(wDay?.isRecovery),
     wDone,
     wTotal,
@@ -124,139 +113,146 @@ export function gatherStoryStats(state, selectedDate) {
   };
 }
 
-export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian') {
+export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian', customPhotoUrl = '') {
   const th = THEMES[themeKey] || THEMES.obsidian;
   const s = gatherStoryStats(state, selectedDate);
-  const r = 48;
+  const bgSrc = customPhotoUrl || th.bgImg;
+  const r = 44;
   const circ = 2 * Math.PI * r;
   const offset = circ * (1 - s.kcalPct / 100);
 
-  const macroBar = (lbl, val, target, color) => {
-    const pct = clamp((val / Math.max(1, target)) * 100, 0, 100);
+  const macroRow = (lbl, val, tgt, col) => {
+    const pct = clamp((val / Math.max(1, tgt)) * 100, 0, 100);
     return `
-      <div class="sp-macro-row">
-        <span class="sp-macro-lbl">${lbl}</span>
-        <div class="sp-macro-track"><span style="width:${pct.toFixed(1)}%; background:${color};"></span></div>
-        <span class="sp-macro-val">${Math.round(val)}<small>/${target}g</small></span>
+      <div class="px-macro-row">
+        <span class="px-macro-lbl" style="color:${th.muted};">${lbl}</span>
+        <div class="px-macro-bar"><span style="width:${pct.toFixed(1)}%; background:${col}; box-shadow:0 0 10px ${col};"></span></div>
+        <span class="px-macro-val" style="color:${th.text};">${Math.round(val)}<small style="color:${th.muted};">/${tgt}g</small></span>
       </div>
     `;
   };
 
   return `
     <div class="sp-backdrop" data-modal-backdrop>
-      <div class="sp-shell" role="dialog" aria-modal="true" aria-label="Day-End Instagram Story Poster">
-        <!-- 9:16 Single-Frame Poster Card (No Scrolling) -->
-        <div
-          class="sp-poster"
-          style="
-            background: radial-gradient(circle at 50% 0%, ${th.bgTop} 0%, ${th.bgMid} 52%, ${th.bgBot} 100%);
-            border-color: ${th.border};
-            color: ${th.text};
-          "
-        >
-          <div class="sp-inner-frame" style="border-color:${th.border}; opacity:0.55;"></div>
+      <div class="sp-shell" role="dialog" aria-modal="true" aria-label="Day-End Story Poster">
+        <!-- 9:16 Single-Frame Campaign Poster (Zero Scrolling) -->
+        <div class="px-poster" style="color:${th.text}; border-color:${th.border};">
+          <!-- Full-Bleed Background Artwork / Custom Gym Selfie -->
+          <img src="${esc(bgSrc)}" alt="" class="px-bg-img" />
+          <div
+            class="px-scrim"
+            style="background: linear-gradient(180deg, ${th.scrimTop} 0%, ${th.scrimMid} 48%, ${th.scrimBot} 100%);"
+          ></div>
+          <div
+            class="px-glow-orb"
+            style="background: radial-gradient(circle, ${th.accentGlow} 0%, transparent 68%);"
+          ></div>
 
-          <!-- Top Brand + Achieved Stamp -->
-          <div class="sp-head">
+          <!-- Editorial Viewfinder Corner Ticks -->
+          <span class="px-tick px-tl" style="border-color:${th.border};"></span>
+          <span class="px-tick px-tr" style="border-color:${th.border};"></span>
+          <span class="px-tick px-bl" style="border-color:${th.border};"></span>
+          <span class="px-tick px-br" style="border-color:${th.border};"></span>
+          <span class="px-vertical-tag" style="color:${th.muted};">DAILY LOG · ${esc(s.dietMode)}</span>
+
+          <!-- Masthead: Brand + Date + Tilted Foil ACHIEVED Seal -->
+          <div class="px-top-row">
             <div>
-              <div class="sp-brand" style="color:${th.accentLight};">${esc(s.brand)}</div>
-              <div class="sp-kicker" style="color:${th.muted};">${esc(s.phase.toUpperCase())} · ${esc(s.dayBadge)}</div>
+              <div class="px-brand" style="color:${th.accentLight};">${esc(s.brand)}</div>
+              <div class="px-date" style="color:${th.muted};">${esc(s.dateLabel)}</div>
             </div>
             <div
-              class="sp-achieved-tag"
-              style="color:${th.accentLight}; border-color:${th.border}; background:${th.badgeBg};"
+              class="px-stamp"
+              style="color:${th.accentLight}; border-color:${th.accent}; background:${th.stampBg}; box-shadow:0 0 18px ${th.accentGlow};"
             >
               ${icons.check(11)} ${esc(s.stampText)}
             </div>
           </div>
 
-          <div class="sp-date" style="color:${th.muted};">${esc(s.dateLabel)}</div>
+          <!-- HERO BIG STREAK BADGE (Top Centerpiece) -->
+          <div class="px-streak-zone">
+            <div
+              class="px-streak-crest"
+              style="background:${th.crestBg}; border-color:${th.accent}; box-shadow:0 0 38px ${th.accentGlow}, inset 0 1px 0 rgba(255,255,255,0.22);"
+            >
+              <div class="px-streak-flame" style="color:${th.accentLight};">${icons.flame(18)}</div>
+              <div class="px-streak-num" style="color:${th.accentLight}; text-shadow:0 4px 20px ${th.accentGlow};">${s.streak}</div>
+              <div class="px-streak-lbl" style="color:${th.accent};">DAY STREAK</div>
+            </div>
+          </div>
 
-          <!-- Hero Calorie Ring Block -->
-          <div class="sp-kcal-block" style="background:${th.cardBg}; border-color:${th.border};">
-            <div class="sp-ring-wrap">
-              <svg viewBox="0 0 112 112" class="sp-ring-svg">
-                <circle cx="56" cy="56" r="${r}" fill="none" stroke="${th.border}" stroke-width="6.5" opacity="0.5" />
+          <!-- Calorie & Macro Showcase (Sleek Open Glass Band) -->
+          <div class="px-glass-band" style="background:${th.glassBg}; border-color:${th.border};">
+            <div class="px-ring-wrap">
+              <svg viewBox="0 0 104 104" class="px-ring-svg">
+                <circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6" />
                 <circle
-                  cx="56" cy="56" r="${r}"
+                  cx="52" cy="52" r="${r}"
                   fill="none"
                   stroke="${th.accent}"
-                  stroke-width="6.5"
+                  stroke-width="6"
                   stroke-linecap="round"
                   stroke-dasharray="${circ.toFixed(1)}"
                   stroke-dashoffset="${offset.toFixed(1)}"
+                  style="filter:drop-shadow(0 0 6px ${th.accentGlow});"
                 />
               </svg>
-              <div class="sp-ring-center">
-                <div class="sp-kcal-num" style="color:${th.text};">${formatNumber(s.totals.logged.kcal)}</div>
-                <div class="sp-kcal-sub" style="color:${th.accent};">OF ${formatNumber(s.targets.calories)}</div>
+              <div class="px-ring-center">
+                <div class="px-kcal-big" style="color:${th.text};">${formatNumber(s.totals.logged.kcal)}</div>
+                <div class="px-kcal-unit" style="color:${th.accent};">KCAL</div>
               </div>
             </div>
 
-            <div class="sp-macros">
-              <div class="sp-block-title" style="color:${th.accentLight};">CALORIE &amp; MACRO INTAKE · ${esc(s.dietMode)}</div>
-              ${macroBar('PRO', s.totals.logged.protein, s.targets.protein, th.accent)}
-              ${macroBar('CARB', s.totals.logged.carbs, s.targets.carbs, th.secondary)}
-              ${macroBar('FAT', s.totals.logged.fat, s.targets.fat, '#C6866A')}
-              ${macroBar('FIB', s.totals.logged.fibre, s.targets.fibreMax, '#7AA2BD')}
+            <div class="px-macro-col">
+              <div class="px-micro-head" style="color:${th.accentLight};">TARGET ${formatNumber(s.targets.calories)} · ${s.kcalPct}%</div>
+              ${macroRow('PRO', s.totals.logged.protein, s.targets.protein, th.accent)}
+              ${macroRow('CARB', s.totals.logged.carbs, s.targets.carbs, th.secondary)}
+              ${macroRow('FAT', s.totals.logged.fat, s.targets.fat, '#DF9778')}
             </div>
           </div>
 
-          <!-- Gym Progress Poster Block -->
-          <div class="sp-gym-block" style="background:${th.cardBg}; border-color:${th.border};">
-            <div class="sp-gym-top">
-              <div>
-                <div class="sp-block-title" style="color:${th.accent};">GYM PROGRESS</div>
-                <div class="sp-gym-title" style="color:${th.text};">${esc(s.workoutTitle)}</div>
+          <!-- Gym Monument Block -->
+          <div class="px-gym-monument">
+            <div class="px-gym-head">
+              <div style="min-width:0;">
+                <div class="px-micro-head" style="color:${th.accent};">TRAINING COMPLETED</div>
+                <div class="px-gym-title" style="color:${th.text};">${esc(s.workoutTitle)}</div>
               </div>
-              <div class="sp-gym-pct" style="color:${th.secondary};">${s.wPct}%</div>
+              <div class="px-gym-pct" style="color:${th.accentLight}; text-shadow:0 0 18px ${th.accentGlow};">${s.wPct}<span>%</span></div>
             </div>
 
-            <div class="sp-gym-track" style="background:${th.cardBg};">
-              <span style="width:${s.wPct}%; background:${th.secondary};"></span>
+            <div class="px-gym-track">
+              <span style="width:${s.wPct}%; background:linear-gradient(90deg, ${th.accent}, ${th.accentLight}); box-shadow:0 0 14px ${th.accentGlow};"></span>
             </div>
 
-            <div class="sp-gym-grid">
-              <div>
-                <div class="sp-mini-lbl" style="color:${th.muted};">EXERCISES</div>
-                <div class="sp-mini-val">${s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`}</div>
+            <div class="px-stats-strip" style="border-color:${th.border};">
+              <div class="px-stat-cell">
+                <span class="px-stat-lbl" style="color:${th.muted};">LIFTS</span>
+                <span class="px-stat-val">${s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`}</span>
               </div>
-              <div>
-                <div class="sp-mini-lbl" style="color:${th.muted};">CARDIO</div>
-                <div class="sp-mini-val">${esc(s.cardioLabel)}</div>
+              <div class="px-stat-cell px-stat-mid" style="border-color:${th.border};">
+                <span class="px-stat-lbl" style="color:${th.muted};">CARDIO</span>
+                <span class="px-stat-val">${esc(s.cardioLabel)}</span>
               </div>
-              <div>
-                <div class="sp-mini-lbl" style="color:${th.muted};">STEPS</div>
-                <div class="sp-mini-val">${s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : s.steps}</div>
+              <div class="px-stat-cell">
+                <span class="px-stat-lbl" style="color:${th.muted};">STEPS</span>
+                <span class="px-stat-val">${s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : s.steps}</span>
               </div>
             </div>
-            ${s.prsToday > 0 ? `<div class="sp-pr-pill" style="color:${th.accentLight}; border-color:${th.border}; background:${th.badgeBg};">★ ${s.prsToday} NEW PR${s.prsToday > 1 ? 'S' : ''} SET TODAY</div>` : ''}
+
+            ${s.prsToday > 0 ? `
+              <div class="px-pr-ribbon" style="color:${th.accentLight}; border-color:${th.accent}; background:${th.stampBg};">
+                ★ ${s.prsToday} NEW PR${s.prsToday > 1 ? 'S' : ''} UNLOCKED
+              </div>
+            ` : ''}
           </div>
 
-          <!-- Bottom Telemetry Trio -->
-          <div class="sp-trio">
-            <div class="sp-trio-tile" style="background:${th.cardBg}; border-color:${th.border};">
-              <div class="sp-mini-lbl" style="color:${th.muted};">WATER</div>
-              <div class="sp-trio-val" style="color:${th.text};">${s.waterL}L</div>
-            </div>
-            <div class="sp-trio-tile" style="background:${th.cardBg}; border-color:${th.border};">
-              <div class="sp-mini-lbl" style="color:${th.muted};">LIVER</div>
-              <div class="sp-trio-val" style="color:${th.text};">${s.liverDone}/${s.liverTotal}</div>
-            </div>
-            <div class="sp-trio-tile" style="background:${th.cardBg}; border-color:${th.border};">
-              <div class="sp-mini-lbl" style="color:${th.muted};">STREAK</div>
-              <div class="sp-trio-val" style="color:${th.accentLight};">${s.streak}D</div>
-            </div>
-          </div>
-
-          <div class="sp-footer" style="color:${th.muted};">
-            <span>MEALS ${s.totals.completedMealsCount}/${s.totals.totalMeals}</span>
-            <span>·</span>
-            <span>DAILY TRACKER STORY</span>
+          <div class="px-footer" style="color:${th.muted};">
+            MEALS ${s.totals.completedMealsCount}/${s.totals.totalMeals}  ·  ${esc(s.brand).toUpperCase()}
           </div>
         </div>
 
-        <!-- External Controls (Excluded from downloaded PNG) -->
+        <!-- External Controls (Not included in PNG) -->
         <div class="sp-controls no-print">
           <div class="sp-themes">
             ${Object.entries(THEMES)
@@ -264,13 +260,17 @@ export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian
                 ([key, t]) => `
               <button
                 type="button"
-                class="sp-theme-btn ${themeKey === key ? 'active' : ''}"
+                class="sp-theme-btn ${themeKey === key && !customPhotoUrl ? 'active' : ''}"
                 data-action="set-story-theme"
                 data-theme="${key}"
               >${esc(t.label)}</button>
             `
               )
               .join('')}
+            <label class="sp-theme-btn ${customPhotoUrl ? 'active' : ''}" style="cursor:pointer;">
+              My Photo
+              <input type="file" accept="image/*" data-action="story-bg-upload" style="display:none;" />
+            </label>
           </div>
 
           <div class="sp-actions">
@@ -297,10 +297,35 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-/**
- * Render crisp 1080×1920 Instagram Story PNG and trigger Share (mobile) or Download.
- */
-export async function exportStoryPosterPNG(state, selectedDate, themeKey = 'obsidian') {
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function drawCoverImage(ctx, img, W, H) {
+  const ir = img.width / img.height;
+  const cr = W / H;
+  let dw = W;
+  let dh = H;
+  let dx = 0;
+  let dy = 0;
+  if (ir > cr) {
+    dh = H;
+    dw = H * ir;
+    dx = (W - dw) / 2;
+  } else {
+    dw = W;
+    dh = W / ir;
+    dy = (H - dh) / 2;
+  }
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+
+export async function exportStoryPosterPNG(state, selectedDate, themeKey = 'obsidian', customPhotoUrl = '') {
   const th = THEMES[themeKey] || THEMES.obsidian;
   const s = gatherStoryStats(state, selectedDate);
   const W = 1080;
@@ -311,242 +336,267 @@ export async function exportStoryPosterPNG(state, selectedDate, themeKey = 'obsi
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Background gradient
-  const bg = ctx.createRadialGradient(W / 2, 180, 60, W / 2, H * 0.45, H * 0.9);
-  bg.addColorStop(0, th.bgTop);
-  bg.addColorStop(0.55, th.bgMid);
-  bg.addColorStop(1, th.bgBot);
-  ctx.fillStyle = bg;
+  // Solid fallback base
+  ctx.fillStyle = '#07080a';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle double poster border
+  // Full-bleed background image (custom gym selfie or cinematic SVG artwork)
+  const bgImg = await loadImage(customPhotoUrl || th.bgImg);
+  if (bgImg) {
+    drawCoverImage(ctx, bgImg, W, H);
+  }
+
+  // Layered gradient scrim
+  const scrim = ctx.createLinearGradient(0, 0, 0, H);
+  scrim.addColorStop(0, th.scrimTop);
+  scrim.addColorStop(0.48, th.scrimMid);
+  scrim.addColorStop(1, th.scrimBot);
+  ctx.fillStyle = scrim;
+  ctx.fillRect(0, 0, W, H);
+
+  // Glowing halo orb behind streak crest
+  const orb = ctx.createRadialGradient(W / 2, 540, 20, W / 2, 540, 420);
+  orb.addColorStop(0, th.accentGlow);
+  orb.addColorStop(1, 'transparent');
+  ctx.fillStyle = orb;
+  ctx.fillRect(0, 120, W, 860);
+
+  // Corner viewfinder ticks
   ctx.strokeStyle = th.border;
-  ctx.lineWidth = 3;
-  roundRectPath(ctx, 48, 48, W - 96, H - 96, 54);
-  ctx.stroke();
+  ctx.lineWidth = 4;
+  const m = 52;
+  const tl = 56;
+  // TL
+  ctx.beginPath(); ctx.moveTo(m, m + tl); ctx.lineTo(m, m); ctx.lineTo(m + tl, m); ctx.stroke();
+  // TR
+  ctx.beginPath(); ctx.moveTo(W - m - tl, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + tl); ctx.stroke();
+  // BL
+  ctx.beginPath(); ctx.moveTo(m, H - m - tl); ctx.lineTo(m, H - m); ctx.lineTo(m + tl, H - m); ctx.stroke();
+  // BR
+  ctx.beginPath(); ctx.moveTo(W - m - tl, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - tl); ctx.stroke();
 
-  ctx.globalAlpha = 0.4;
-  ctx.lineWidth = 1.5;
-  roundRectPath(ctx, 68, 68, W - 136, H - 136, 42);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-
-  // Brand header
-  ctx.fillStyle = th.accentLight;
-  ctx.font = '600 68px Georgia, serif';
+  // Masthead
   ctx.textAlign = 'left';
-  ctx.fillText(s.brand, 108, 175);
-
+  ctx.fillStyle = th.accentLight;
+  ctx.font = '600 72px Georgia, serif';
+  ctx.fillText(s.brand, 102, 168);
   ctx.fillStyle = th.muted;
-  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`${s.phase.toUpperCase()}  ·  ${s.dayBadge}`, 110, 218);
+  ctx.font = '600 24px ui-monospace, Menlo, monospace';
+  ctx.fillText(s.dateLabel, 106, 212);
 
-  // ACHIEVED pill
-  ctx.font = '700 25px -apple-system, BlinkMacSystemFont, sans-serif';
-  const badgeTxt = `✓  ${s.stampText}`;
-  const bw = ctx.measureText(badgeTxt).width + 58;
-  roundRectPath(ctx, W - 108 - bw, 128, bw, 64, 32);
-  ctx.fillStyle = th.badgeBg;
+  // Tilted Foil ACHIEVED Stamp
+  ctx.save();
+  ctx.translate(W - 220, 162);
+  ctx.rotate(0.08);
+  const stampTxt = `✓  ${s.stampText}`;
+  ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+  const sw = ctx.measureText(stampTxt).width + 64;
+  roundRectPath(ctx, -sw / 2, -36, sw, 72, 36);
+  ctx.fillStyle = th.stampBg;
   ctx.fill();
-  ctx.strokeStyle = th.border;
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = th.accent;
+  ctx.lineWidth = 3;
   ctx.stroke();
   ctx.fillStyle = th.accentLight;
   ctx.textAlign = 'center';
-  ctx.fillText(badgeTxt, W - 108 - bw / 2, 169);
+  ctx.fillText(stampTxt, 0, 10);
+  ctx.restore();
 
-  // Date subtitle
-  ctx.textAlign = 'left';
-  ctx.fillStyle = th.muted;
-  ctx.font = '500 24px ui-monospace, Menlo, monospace';
-  ctx.fillText(s.dateLabel, 110, 305);
-
-  // Calorie & Macro Card
-  const cardX = 100;
-  const cardW = W - 200;
-  const cY = 360;
-  const cH = 490;
-  roundRectPath(ctx, cardX, cY, cardW, cH, 36);
-  ctx.fillStyle = th.cardBg;
+  // BIG HERO STREAK CREST (Top Centerpiece)
+  const crestCX = W / 2;
+  const crestCY = 540;
+  const crestR = 210;
+  ctx.save();
+  const cGrad = ctx.createLinearGradient(crestCX - crestR, crestCY - crestR, crestCX + crestR, crestCY + crestR);
+  cGrad.addColorStop(0, th.stampBg);
+  cGrad.addColorStop(1, 'rgba(10,10,12,0.78)');
+  ctx.beginPath();
+  ctx.arc(crestCX, crestCY, crestR, 0, Math.PI * 2);
+  ctx.fillStyle = cGrad;
   ctx.fill();
+  ctx.strokeStyle = th.accent;
+  ctx.lineWidth = 6;
+  ctx.shadowColor = th.accentGlow;
+  ctx.shadowBlur = 40;
+  ctx.stroke();
+  ctx.restore();
+
+  // Outer dashed halo ring
+  ctx.beginPath();
+  ctx.arc(crestCX, crestCY, crestR + 26, 0, Math.PI * 2);
   ctx.strokeStyle = th.border;
   ctx.lineWidth = 2;
+  ctx.setLineDash([16, 14]);
   ctx.stroke();
+  ctx.setLineDash([]);
 
-  // Calorie ring
-  const cx = cardX + 195;
-  const cy = cY + cH / 2;
-  const rad = 128;
-  ctx.beginPath();
-  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = th.accentLight;
+  ctx.font = '700 42px -apple-system, sans-serif';
+  ctx.fillText('🔥', crestCX, crestCY - 96);
+  ctx.font = '600 184px Georgia, serif';
+  ctx.fillText(String(s.streak), crestCX, crestCY + 60);
+  ctx.fillStyle = th.accent;
+  ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('DAY STREAK', crestCX, crestCY + 122);
+
+  // Calorie & Macro Glass Band
+  const bandX = 96;
+  const bandW = W - 192;
+  const bandY = 855;
+  const bandH = 360;
+  roundRectPath(ctx, bandX, bandY, bandW, bandH, 40);
+  ctx.fillStyle = th.glassBg;
+  ctx.fill();
   ctx.strokeStyle = th.border;
-  ctx.globalAlpha = 0.45;
-  ctx.lineWidth = 18;
+  ctx.lineWidth = 2.5;
   ctx.stroke();
-  ctx.globalAlpha = 1;
+
+  // Ring
+  const rCX = bandX + 180;
+  const rCY = bandY + bandH / 2;
+  const rad = 116;
+  ctx.beginPath();
+  ctx.arc(rCX, rCY, rad, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 16;
+  ctx.stroke();
 
   ctx.beginPath();
-  ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (s.kcalPct / 100));
+  ctx.arc(rCX, rCY, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (s.kcalPct / 100));
   ctx.strokeStyle = th.accent;
-  ctx.lineWidth = 18;
+  ctx.lineWidth = 16;
   ctx.lineCap = 'round';
   ctx.stroke();
 
   ctx.textAlign = 'center';
   ctx.fillStyle = th.text;
-  ctx.font = '500 72px Georgia, serif';
-  ctx.fillText(formatNumber(s.totals.logged.kcal), cx, cy + 16);
+  ctx.font = '500 66px Georgia, serif';
+  ctx.fillText(formatNumber(s.totals.logged.kcal), rCX, rCY + 14);
   ctx.fillStyle = th.accent;
-  ctx.font = '600 21px ui-monospace, Menlo, monospace';
-  ctx.fillText(`OF ${formatNumber(s.targets.calories)} KCAL`, cx, cy + 56);
+  ctx.font = '700 22px ui-monospace, Menlo, monospace';
+  ctx.fillText('KCAL', rCX, rCY + 52);
 
-  // Macro bars on right
-  const mX = cardX + 375;
-  const mW = cardW - 425;
+  // Macro bars
+  const mX = bandX + 340;
+  const mW = bandW - 392;
   ctx.textAlign = 'left';
   ctx.fillStyle = th.accentLight;
-  ctx.font = '700 21px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`MACROS  ·  ${s.dietMode}`, mX, cY + 95);
+  ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText(`TARGET ${formatNumber(s.targets.calories)}  ·  ${s.kcalPct}%  ·  ${s.dietMode}`, mX, bandY + 86);
 
-  const macroRows = [
+  [
     ['PRO', s.totals.logged.protein, s.targets.protein, th.accent],
     ['CARB', s.totals.logged.carbs, s.targets.carbs, th.secondary],
-    ['FAT', s.totals.logged.fat, s.targets.fat, '#C6866A'],
-    ['FIB', s.totals.logged.fibre, s.targets.fibreMax, '#7AA2BD']
-  ];
-  macroRows.forEach(([lbl, val, tgt, col], idx) => {
-    const ry = cY + 160 + idx * 80;
+    ['FAT', s.totals.logged.fat, s.targets.fat, '#DF9778']
+  ].forEach(([lbl, val, tgt, col], idx) => {
+    const ry = bandY + 150 + idx * 78;
     ctx.fillStyle = th.muted;
-    ctx.font = '600 22px ui-monospace, Menlo, monospace';
+    ctx.font = '700 22px ui-monospace, Menlo, monospace';
     ctx.fillText(lbl, mX, ry);
     ctx.textAlign = 'right';
     ctx.fillStyle = th.text;
     ctx.fillText(`${Math.round(val)}/${tgt}g`, mX + mW, ry);
     ctx.textAlign = 'left';
-    roundRectPath(ctx, mX, ry + 14, mW, 14, 7);
-    ctx.fillStyle = th.cardBg;
+    roundRectPath(ctx, mX, ry + 14, mW, 13, 6.5);
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
     ctx.fill();
-    const fillW = Math.max(8, mW * clamp(val / Math.max(1, tgt), 0, 1));
-    roundRectPath(ctx, mX, ry + 14, fillW, 14, 7);
+    roundRectPath(ctx, mX, ry + 14, Math.max(8, mW * clamp(val / Math.max(1, tgt), 0, 1)), 13, 6.5);
     ctx.fillStyle = col;
     ctx.fill();
   });
 
-  // Gym Progress Card
-  const gY = 895;
-  const gH = s.prsToday > 0 ? 500 : 420;
-  roundRectPath(ctx, cardX, gY, cardW, gH, 36);
-  ctx.fillStyle = th.cardBg;
-  ctx.fill();
-  ctx.strokeStyle = th.border;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
+  // Gym Monument (Open Typography — No Heavy Box)
+  const gY = 1320;
   ctx.textAlign = 'left';
   ctx.fillStyle = th.accent;
-  ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText('GYM PROGRESS', cardX + 52, gY + 68);
+  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('TRAINING COMPLETED', bandX + 6, gY);
 
   ctx.fillStyle = th.text;
-  ctx.font = '500 50px Georgia, serif';
-  ctx.fillText(s.workoutTitle.slice(0, 26), cardX + 52, gY + 132);
+  ctx.font = '500 58px Georgia, serif';
+  ctx.fillText(s.workoutTitle.slice(0, 24), bandX + 6, gY + 68);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = th.secondary;
-  ctx.font = '600 54px ui-monospace, Menlo, monospace';
-  ctx.fillText(`${s.wPct}%`, cardX + cardW - 52, gY + 132);
+  ctx.fillStyle = th.accentLight;
+  ctx.font = '600 84px Georgia, serif';
+  ctx.fillText(`${s.wPct}%`, bandX + bandW - 6, gY + 72);
 
-  // Gym bar
-  const barX = cardX + 52;
-  const barW = cardW - 104;
-  roundRectPath(ctx, barX, gY + 168, barW, 18, 9);
-  ctx.fillStyle = th.cardBg;
+  // Full-width glowing completion bar
+  roundRectPath(ctx, bandX, gY + 110, bandW, 16, 8);
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
   ctx.fill();
-  const gFillW = Math.max(10, barW * (s.wPct / 100));
-  roundRectPath(ctx, barX, gY + 168, gFillW, 18, 9);
-  ctx.fillStyle = th.secondary;
+  const gf = ctx.createLinearGradient(bandX, 0, bandX + bandW, 0);
+  gf.addColorStop(0, th.accent);
+  gf.addColorStop(1, th.accentLight);
+  roundRectPath(ctx, bandX, gY + 110, Math.max(12, bandW * (s.wPct / 100)), 16, 8);
+  ctx.fillStyle = gf;
   ctx.fill();
 
-  const stats = [
-    ['EXERCISES', s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`],
+  // 3-Column Hairline Stats Strip
+  const stY = gY + 185;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(bandX, stY - 22); ctx.lineTo(bandX + bandW, stY - 22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bandX, stY + 112); ctx.lineTo(bandX + bandW, stY + 112); ctx.stroke();
+
+  const cols = [
+    ['LIFTS', s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`],
     ['CARDIO', s.cardioLabel],
     ['STEPS', s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : String(s.steps)]
   ];
-  stats.forEach(([lbl, val], idx) => {
-    const sx = barX + (barW / 3) * idx + barW / 6;
+  cols.forEach(([lbl, val], i) => {
+    const cx = bandX + (bandW / 3) * i + bandW / 6;
+    if (i > 0) {
+      ctx.beginPath();
+      ctx.moveTo(bandX + (bandW / 3) * i, stY);
+      ctx.lineTo(bandX + (bandW / 3) * i, stY + 90);
+      ctx.stroke();
+    }
     ctx.textAlign = 'center';
     ctx.fillStyle = th.muted;
-    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(lbl, sx, gY + 258);
+    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(lbl, cx, stY + 22);
     ctx.fillStyle = th.text;
-    ctx.font = '600 48px ui-monospace, Menlo, monospace';
-    ctx.fillText(val, sx, gY + 322);
+    ctx.font = '600 52px ui-monospace, Menlo, monospace';
+    ctx.fillText(val, cx, stY + 82);
   });
 
   if (s.prsToday > 0) {
-    const prText = `★  ${s.prsToday} NEW PR${s.prsToday > 1 ? 'S' : ''} SET TODAY`;
-    ctx.font = '700 24px -apple-system, BlinkMacSystemFont, sans-serif';
-    const pw = ctx.measureText(prText).width + 64;
-    roundRectPath(ctx, W / 2 - pw / 2, gY + 382, pw, 62, 31);
-    ctx.fillStyle = th.badgeBg;
+    const prTxt = `★  ${s.prsToday} NEW PR${s.prsToday > 1 ? 'S' : ''} UNLOCKED`;
+    ctx.font = '700 24px -apple-system, sans-serif';
+    const pw = ctx.measureText(prTxt).width + 64;
+    roundRectPath(ctx, W / 2 - pw / 2, stY + 148, pw, 58, 29);
+    ctx.fillStyle = th.stampBg;
     ctx.fill();
-    ctx.strokeStyle = th.border;
+    ctx.strokeStyle = th.accent;
     ctx.stroke();
     ctx.fillStyle = th.accentLight;
     ctx.textAlign = 'center';
-    ctx.fillText(prText, W / 2, gY + 422);
+    ctx.fillText(prTxt, W / 2, stY + 186);
   }
-
-  // Bottom Trio Tiles
-  const tY = gY + gH + 45;
-  const tH = 210;
-  const tGap = 28;
-  const tW = (cardW - tGap * 2) / 3;
-  const trios = [
-    ['WATER', `${s.waterL}L`, th.text],
-    ['LIVER', `${s.liverDone}/${s.liverTotal}`, th.text],
-    ['STREAK', `${s.streak}D`, th.accentLight]
-  ];
-  trios.forEach(([lbl, val, col], idx) => {
-    const tx = cardX + idx * (tW + tGap);
-    roundRectPath(ctx, tx, tY, tW, tH, 30);
-    ctx.fillStyle = th.cardBg;
-    ctx.fill();
-    ctx.strokeStyle = th.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = th.muted;
-    ctx.font = '600 22px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(lbl, tx + tW / 2, tY + 76);
-    ctx.fillStyle = col;
-    ctx.font = '500 62px Georgia, serif';
-    ctx.fillText(val, tx + tW / 2, tY + 152);
-  });
 
   // Footer
   ctx.textAlign = 'center';
   ctx.fillStyle = th.muted;
   ctx.font = '600 22px ui-monospace, Menlo, monospace';
-  ctx.fillText(`MEALS ${s.totals.completedMealsCount}/${s.totals.totalMeals}   ·   DAILY TRACKER STORY   ·   ${s.brand.toUpperCase()}`, W / 2, H - 125);
+  ctx.fillText(`MEALS ${s.totals.completedMealsCount}/${s.totals.totalMeals}   ·   ${s.brand.toUpperCase()}`, W / 2, H - 110);
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('Could not generate image.');
   const filename = `myFitness-story-${selectedDate}.png`;
   const file = new File([blob], filename, { type: 'image/png' });
 
-  // Use native Share Sheet on mobile (straight to Instagram Story!) if supported
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({
         files: [file],
         title: `myFitness — ${selectedDate}`,
-        text: `Day-End Tracker · ${formatNumber(s.totals.logged.kcal)} kcal · ${s.workoutTitle}`
+        text: `${s.streak} Day Streak · ${formatNumber(s.totals.logged.kcal)} kcal · ${s.workoutTitle}`
       });
       return 'shared';
     } catch (err) {
       if (err && err.name === 'AbortError') return 'cancelled';
-      // Fall through to direct download
     }
   }
 

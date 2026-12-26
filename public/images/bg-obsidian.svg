@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="topBeam" cx="50%" cy="14%" r="62%">
+      <stop offset="0%" stop-color="#D4AF72" stop-opacity="0.42" />
+      <stop offset="32%" stop-color="#6B4F23" stop-opacity="0.22" />
+      <stop offset="68%" stop-color="#111318" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#050608" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cone" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F2DEB0" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#C89D54" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#050608" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="plateGlow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#D4AF72" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#3B2D16" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#050608" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18140E" />
+      <stop offset="48%" stop-color="#0B0C10" />
+      <stop offset="100%" stop-color="#050608" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2A241A" />
+      <stop offset="50%" stop-color="#E7CFA0" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#2A241A" />
+    </linearGradient>
+    <filter id="blurSoft"><feGaussianBlur stdDeviation="24" /></filter>
+    <filter id="blurTight"><feGaussianBlur stdDeviation="5" /></filter>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#bgGrad)" />
+  <rect width="1080" height="1920" fill="url(#topBeam)" />
+  <rect width="1080" height="1920" fill="url(#plateGlow)" />
+
+  <!-- Overhead volumetric spotlight cone -->
+  <polygon points="390,0 690,0 980,1450 100,1450" fill="url(#cone)" filter="url(#blurSoft)" />
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#E7CFA0" stroke-opacity="0.06" stroke-width="1">
+    <line x1="180" y1="0" x2="180" y2="1920" />
+    <line x1="540" y1="0" x2="540" y2="1920" />
+    <line x1="900" y1="0" x2="900" y2="1920" />
+    <line x1="0" y1="480" x2="1080" y2="480" />
+    <line x1="0" y1="960" x2="1080" y2="960" />
+    <line x1="0" y1="1440" x2="1080" y2="1440" />
+  </g>
+
+  <!-- Giant Olympic Barbell Plate Silhouette -->
+  <g transform="translate(540, 1020)" opacity="0.52">
+    <circle r="430" fill="#0B0C0F" stroke="#D4AF72" stroke-opacity="0.28" stroke-width="4" />
+    <circle r="395" fill="none" stroke="#E7CFA0" stroke-opacity="0.12" stroke-width="18" stroke-dasharray="140 24" />
+    <circle r="315" fill="#07080B" stroke="#D4AF72" stroke-opacity="0.22" stroke-width="2" />
+    <circle r="220" fill="#0E0F13" stroke="#E7CFA0" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle r="118" fill="#050608" stroke="#D4AF72" stroke-opacity="0.32" stroke-width="3" />
+    <circle r="54" fill="#141310" stroke="#E7CFA0" stroke-opacity="0.45" stroke-width="2" />
+    <!-- Rim specular arc -->
+    <path d="M -310 -298 A 430 430 0 0 1 310 -298" fill="none" stroke="#F6E6BE" stroke-opacity="0.55" stroke-width="5" filter="url(#blurTight)" />
+  </g>
+
+  <!-- Horizontal knurled barbell shaft accent -->
+  <rect x="0" y="1012" width="1080" height="16" fill="url(#barGrad)" opacity="0.45" />
+
+  <!-- Subtle diagonal speed slashes -->
+  <g stroke="#E7CFA0" stroke-opacity="0.08" stroke-width="2">
+    <line x1="-80" y1="1620" x2="460" y2="1080" />
+    <line x1="620" y1="1980" x2="1180" y2="1420" />
+  </g>
+
+  <!-- Floating chalk & gold dust bokeh -->
+  <g fill="#F0DCAD">
+    <circle cx="192" cy="280" r="3" opacity="0.45" />
+    <circle cx="870" cy="340" r="4" opacity="0.35" />
+    <circle cx="310" cy="610" r="2.5" opacity="0.4" />
+    <circle cx="760" cy="520" r="3.5" opacity="0.5" />
+    <circle cx="140" cy="840" r="2" opacity="0.3" />
+    <circle cx="930" cy="760" r="3" opacity="0.38" />
+    <circle cx="240" cy="1340" r="3" opacity="0.32" />
+    <circle cx="820" cy="1420" r="4" opacity="0.28" />
+    <circle cx="480" cy="220" r="2" opacity="0.55" />
+    <circle cx="620" cy="390" r="2.5" opacity="0.48" />
+    <circle cx="400" cy="1640" r="2" opacity="0.25" />
+    <circle cx="700" cy="1580" r="3" opacity="0.3" />
+  </g>
+
+  <!-- Bottom dramatic dark scrim -->
+  <linearGradient id="botScrim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#050608" stop-opacity="0" />
+    <stop offset="65%" stop-color="#050608" stop-opacity="0.45" />
+    <stop offset="100%" stop-color="#040506" stop-opacity="0.92" />
+  </linearGradient>
+  <rect width="1080" height="1920" fill="url(#botScrim)" />
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="aTop" cx="50%" cy="15%" r="62%">
+      <stop offset="0%" stop-color="#F08A4B" stop-opacity="0.46" />
+      <stop offset="34%" stop-color="#8C331E" stop-opacity="0.26" />
+      <stop offset="72%" stop-color="#140A08" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#070404" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aBotGlow" cx="50%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#D96B3A" stop-opacity="0.26" />
+      <stop offset="65%" stop-color="#3B150E" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#070404" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D0E0A" />
+      <stop offset="50%" stop-color="#0D0807" />
+      <stop offset="100%" stop-color="#060404" />
+    </linearGradient>
+    <filter id="aBlur"><feGaussianBlur stdDeviation="20" /></filter>
+    <filter id="aGlow"><feGaussianBlur stdDeviation="6" /></filter>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#aBg)" />
+  <rect width="1080" height="1920" fill="url(#aTop)" />
+  <rect width="1080" height="1920" fill="url(#aBotGlow)" />
+
+  <!-- Backlit Squat Rack Pillars -->
+  <g opacity="0.52">
+    <rect x="190" y="220" width="26" height="1480" fill="#120907" stroke="#F08A4B" stroke-opacity="0.32" stroke-width="2" />
+    <rect x="864" y="220" width="26" height="1480" fill="#120907" stroke="#F08A4B" stroke-opacity="0.32" stroke-width="2" />
+    <rect x="190" y="340" width="700" height="22" fill="#120907" stroke="#F7B37E" stroke-opacity="0.4" stroke-width="2" />
+    <!-- Glowing top rim bar -->
+    <line x1="190" y1="340" x2="890" y2="340" stroke="#FFD1A8" stroke-opacity="0.65" stroke-width="4" filter="url(#aGlow)" />
+  </g>
+
+  <!-- Volumetric fire/amber haze ribbon -->
+  <ellipse cx="540" cy="400" rx="460" ry="180" fill="#F08A4B" opacity="0.14" filter="url(#aBlur)" />
+
+  <!-- Dramatic diagonal fight-poster chevron lines -->
+  <g stroke="#F08A4B" stroke-opacity="0.14" stroke-width="2" fill="none">
+    <polyline points="0,1220 540,940 1080,1220" />
+    <polyline points="0,1280 540,1000 1080,1280" />
+    <polyline points="0,1340 540,1060 1080,1340" />
+  </g>
+
+  <!-- Warm embers floating upward -->
+  <g fill="#FFB882">
+    <circle cx="170" cy="460" r="3" opacity="0.55" />
+    <circle cx="910" cy="390" r="3.5" opacity="0.48" />
+    <circle cx="320" cy="820" r="2.5" opacity="0.52" />
+    <circle cx="770" cy="720" r="3" opacity="0.45" />
+    <circle cx="490" cy="1180" r="3.5" opacity="0.4" />
+    <circle cx="640" cy="1320" r="2.5" opacity="0.46" />
+    <circle cx="240" cy="1510" r="3" opacity="0.35" />
+    <circle cx="840" cy="1470" r="4" opacity="0.32" />
+    <circle cx="540" cy="260" r="2.5" opacity="0.6" />
+  </g>
+
+  <linearGradient id="aScrim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#070404" stop-opacity="0" />
+    <stop offset="68%" stop-color="#070404" stop-opacity="0.48" />
+    <stop offset="100%" stop-color="#050303" stop-opacity="0.92" />
+  </linearGradient>
+  <rect width="1080" height="1920" fill="url(#aScrim)" />
+</svg>

@@ -61,6 +61,7 @@ let heatmapMode = 'all';
 let prExerciseId = null;
 let prMetric = 'est1RM';
 let storyTheme = 'obsidian';
+let storyCustomPhoto = '';
 let selectedDate = getTodayISO();
 let sidebarOpen = false;
 let activeModal = null; // { type: 'detail' | 'meal' | 'measurement' | 'confirm' | 'exDetail' | 'exEditor', payload }
@@ -374,8 +375,8 @@ function renderModalRoot() {
   } else if (activeModal.type === 'measurement') {
     root.innerHTML = renderMeasurementModal(selectedDate);
   } else if (activeModal.type === 'story') {
-    const html = renderStoryPosterModal(store.state, selectedDate, storyTheme);
-    if (root.querySelector('.sp-poster')) {
+    const html = renderStoryPosterModal(store.state, selectedDate, storyTheme, storyCustomPhoto);
+    if (root.querySelector('.px-poster')) {
       morphChildren(root, html);
     } else {
       root.innerHTML = html;
@@ -712,11 +713,12 @@ document.addEventListener('click', (e) => {
 
     case 'set-story-theme':
       storyTheme = target.dataset.theme || 'obsidian';
+      storyCustomPhoto = '';
       renderModalRoot();
       break;
 
     case 'download-story-png':
-      exportStoryPosterPNG(store.state, selectedDate, storyTheme)
+      exportStoryPosterPNG(store.state, selectedDate, storyTheme, storyCustomPhoto)
         .then((mode) => {
           if (mode === 'shared') pushToast('Story poster ready to post on Instagram!');
           else if (mode === 'downloaded') pushToast('Saved 1080×1920 Story PNG — ready to post!');
@@ -1158,6 +1160,16 @@ document.addEventListener('change', (e) => {
   } else if (action === 'set-pr-exercise') {
     prExerciseId = target.value;
     renderApp();
+  } else if (action === 'story-bg-upload') {
+    const file = target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      storyCustomPhoto = String(reader.result || '');
+      renderModalRoot();
+      pushToast('Custom photo applied to your Story poster!');
+    };
+    reader.readAsDataURL(file);
   } else if (action === 'import-json') {
     const file = target.files?.[0];
     if (!file) return;

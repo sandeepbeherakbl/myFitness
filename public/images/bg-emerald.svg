@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="eBeam" cx="50%" cy="16%" r="64%">
+      <stop offset="0%" stop-color="#7FD6A0" stop-opacity="0.42" />
+      <stop offset="35%" stop-color="#276346" stop-opacity="0.24" />
+      <stop offset="72%" stop-color="#0A120E" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#040806" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="eMid" cx="72%" cy="62%" r="54%">
+      <stop offset="0%" stop-color="#58B37C" stop-opacity="0.24" />
+      <stop offset="60%" stop-color="#173325" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#040806" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="eBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1913" />
+      <stop offset="50%" stop-color="#060D0A" />
+      <stop offset="100%" stop-color="#030605" />
+    </linearGradient>
+    <linearGradient id="eSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9F0CC" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#4A9B6B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#040806" stop-opacity="0" />
+    </linearGradient>
+    <filter id="eBlur"><feGaussianBlur stdDeviation="22" /></filter>
+    <filter id="eGlow"><feGaussianBlur stdDeviation="6" /></filter>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#eBg)" />
+  <rect width="1080" height="1920" fill="url(#eBeam)" />
+  <rect width="1080" height="1920" fill="url(#eMid)" />
+
+  <!-- Diagonal athletic light beam -->
+  <polygon points="180,0 560,0 1080,1240 640,1240" fill="url(#eSlash)" filter="url(#eBlur)" />
+
+  <!-- Stacked Hex Dumbbell silhouettes -->
+  <g transform="translate(540, 1040) rotate(-18)" opacity="0.46">
+    <!-- Left Hex -->
+    <polygon points="-380,-120 -260,-185 -140,-120 -140,120 -260,185 -380,120" fill="#0A1410" stroke="#7FD6A0" stroke-opacity="0.38" stroke-width="4" />
+    <polygon points="-340,-90 -260,-135 -180,-90 -180,90 -260,135 -340,90" fill="#060B09" stroke="#B9F0CC" stroke-opacity="0.22" stroke-width="2" />
+    <!-- Grip Handle -->
+    <rect x="-140" y="-26" width="280" height="52" rx="10" fill="#0E1B15" stroke="#88C19B" stroke-opacity="0.45" stroke-width="3" />
+    <!-- Right Hex -->
+    <polygon points="140,-120 260,-185 380,-120 380,120 260,185 140,120" fill="#0A1410" stroke="#7FD6A0" stroke-opacity="0.38" stroke-width="4" />
+    <polygon points="180,-90 260,-135 340,-90 340,90 260,135 180,90" fill="#060B09" stroke="#B9F0CC" stroke-opacity="0.22" stroke-width="2" />
+    <!-- Highlight ridge -->
+    <line x1="-260" y1="-185" x2="-140" y2="-120" stroke="#CBEBD4" stroke-opacity="0.7" stroke-width="4" filter="url(#eGlow)" />
+    <line x1="140" y1="-120" x2="260" y2="-185" stroke="#CBEBD4" stroke-opacity="0.7" stroke-width="4" filter="url(#eGlow)" />
+  </g>
+
+  <!-- Subtle kinetic concentric arcs -->
+  <g fill="none" stroke="#88C19B" stroke-opacity="0.09" stroke-width="1.5">
+    <circle cx="540" cy="400" r="320" stroke-dasharray="18 14" />
+    <circle cx="540" cy="400" r="460" />
+    <circle cx="540" cy="1040" r="520" stroke-dasharray="8 22" />
+  </g>
+
+  <!-- Mist particles -->
+  <g fill="#B9F0CC">
+    <circle cx="220" cy="310" r="3.5" opacity="0.42" />
+    <circle cx="810" cy="240" r="3" opacity="0.38" />
+    <circle cx="670" cy="600" r="2.5" opacity="0.44" />
+    <circle cx="190" cy="790" r="3" opacity="0.34" />
+    <circle cx="890" cy="910" r="4" opacity="0.32" />
+    <circle cx="310" cy="1480" r="3" opacity="0.28" />
+    <circle cx="780" cy="1390" r="2.5" opacity="0.34" />
+  </g>
+
+  <linearGradient id="eBot" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#040806" stop-opacity="0" />
+    <stop offset="68%" stop-color="#040806" stop-opacity="0.48" />
+    <stop offset="100%" stop-color="#020504" stop-opacity="0.92" />
+  </linearGradient>
+  <rect width="1080" height="1920" fill="url(#eBot)" />
+</svg>
