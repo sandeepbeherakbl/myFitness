@@ -1,69 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
   <defs>
-    <linearGradient id="cBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D3B8C" />
-      <stop offset="46%" stop-color="#082052" />
-      <stop offset="100%" stop-color="#040D24" />
+    <linearGradient id="sBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11223B" />
+      <stop offset="48%" stop-color="#091322" />
+      <stop offset="100%" stop-color="#040810" />
     </linearGradient>
-    <radialGradient id="cCyan" cx="82%" cy="18%" r="58%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.58" />
-      <stop offset="45%" stop-color="#1D4ED8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#040D24" stop-opacity="0" />
+    <radialGradient id="sTop" cx="50%" cy="14%" r="60%">
+      <stop offset="0%" stop-color="#5B8FCC" stop-opacity="0.38" />
+      <stop offset="36%" stop-color="#224570" stop-opacity="0.22" />
+      <stop offset="72%" stop-color="#0B1626" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="cBot" cx="18%" cy="82%" r="56%">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.48" />
-      <stop offset="55%" stop-color="#1E3A8A" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#040D24" stop-opacity="0" />
+    <radialGradient id="sBot" cx="50%" cy="74%" r="52%">
+      <stop offset="0%" stop-color="#3B6DA6" stop-opacity="0.2" />
+      <stop offset="64%" stop-color="#12233B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="cRibbon" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
-      <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.06" />
+    <linearGradient id="sBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#A8CAF0" stop-opacity="0.26" />
+      <stop offset="48%" stop-color="#4A7BB3" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
     </linearGradient>
-    <filter id="cSoft"><feGaussianBlur stdDeviation="28" /></filter>
-    <filter id="cLineGlow"><feGaussianBlur stdDeviation="5" /></filter>
+    <filter id="sBlur"><feGaussianBlur stdDeviation="24" /></filter>
+    <filter id="sGlow"><feGaussianBlur stdDeviation="5" /></filter>
   </defs>
 
-  <rect width="1080" height="1920" fill="url(#cBg)" />
-  <rect width="1080" height="1920" fill="url(#cCyan)" />
-  <rect width="1080" height="1920" fill="url(#cBot)" />
+  <rect width="1080" height="1920" fill="url(#sBg)" />
+  <rect width="1080" height="1920" fill="url(#sTop)" />
+  <rect width="1080" height="1920" fill="url(#sBot)" />
 
-  <!-- Sweeping diagonal aurora ribbons (completely distinct from plate motif) -->
-  <polygon points="-140,1280 1220,260 1220,540 -140,1560" fill="url(#cRibbon)" filter="url(#cSoft)" />
-  <polygon points="-100,1640 1200,660 1200,820 -100,1800" fill="url(#cRibbon)" filter="url(#cSoft)" opacity="0.7" />
+  <!-- Soft overhead cool-sapphire studio light shaft -->
+  <polygon points="360,0 720,0 980,1480 100,1480" fill="url(#sBeam)" filter="url(#sBlur)" />
 
-  <!-- Sharp futuristic diagonal neon laser slashes -->
-  <g stroke="#7DD3FC" fill="none">
-    <line x1="-80" y1="1290" x2="1160" y2="270" stroke-width="3" stroke-opacity="0.5" filter="url(#cLineGlow)" />
-    <line x1="-80" y1="1290" x2="1160" y2="270" stroke-width="1.5" stroke-opacity="0.8" />
-    <line x1="-60" y1="1660" x2="1160" y2="680" stroke-width="2" stroke-opacity="0.35" />
-    <line x1="120" y1="1960" x2="1140" y2="1140" stroke-width="1.5" stroke-opacity="0.22" />
+  <!-- Subtle architectural frame lines matching poster family -->
+  <g stroke="#9CC2EC" stroke-opacity="0.055" stroke-width="1">
+    <line x1="180" y1="0" x2="180" y2="1920" />
+    <line x1="540" y1="0" x2="540" y2="1920" />
+    <line x1="900" y1="0" x2="900" y2="1920" />
+    <line x1="0" y1="480" x2="1080" y2="480" />
+    <line x1="0" y1="960" x2="1080" y2="960" />
+    <line x1="0" y1="1440" x2="1080" y2="1440" />
   </g>
 
-  <!-- Abstract bold V-taper chevrons spanning width -->
-  <g fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.18">
-    <polyline points="80,820 540,1140 1000,820" />
-    <polyline points="80,900 540,1220 1000,900" />
-    <polyline points="80,980 540,1300 1000,980" />
-    <polyline points="80,1060 540,1380 1000,1060" />
+  <!-- Subtle Luxury Weight-Stack & Cable Column Silhouette -->
+  <g opacity="0.46">
+    <!-- Left & Right brushed guide rails -->
+    <rect x="276" y="340" width="8" height="1280" rx="4" fill="#1C3454" stroke="#8AB7EA" stroke-opacity="0.22" stroke-width="1" />
+    <rect x="796" y="340" width="8" height="1280" rx="4" fill="#1C3454" stroke="#8AB7EA" stroke-opacity="0.22" stroke-width="1" />
+    <!-- Top beam -->
+    <rect x="260" y="330" width="560" height="14" rx="4" fill="#0E1B2E" stroke="#9CC2EC" stroke-opacity="0.3" stroke-width="1.5" />
+    <line x1="270" y1="330" x2="810" y2="330" stroke="#CBE1F9" stroke-opacity="0.5" stroke-width="2.5" filter="url(#sGlow)" />
+    <!-- Minimal brushed stacked iron plates in center shadow -->
+    <g fill="#0A1424" stroke="#7DAADC" stroke-opacity="0.18" stroke-width="1.5">
+      <rect x="330" y="880" width="420" height="34" rx="6" />
+      <rect x="330" y="924" width="420" height="34" rx="6" />
+      <rect x="330" y="968" width="420" height="34" rx="6" />
+      <rect x="330" y="1012" width="420" height="34" rx="6" />
+      <rect x="330" y="1056" width="420" height="34" rx="6" />
+      <rect x="330" y="1100" width="420" height="34" rx="6" />
+      <rect x="330" y="1144" width="420" height="34" rx="6" />
+    </g>
+    <!-- Soft specular steel edge on top plate -->
+    <line x1="340" y1="880" x2="740" y2="880" stroke="#C5DDF7" stroke-opacity="0.42" stroke-width="2" filter="url(#sGlow)" />
   </g>
 
-  <!-- Geometric dot matrix accents (top-left & bottom-right) -->
-  <g fill="#7DD3FC" opacity="0.26">
-    <circle cx="96" cy="400" r="3" /><circle cx="136" cy="400" r="3" /><circle cx="176" cy="400" r="3" />
-    <circle cx="96" cy="440" r="3" /><circle cx="136" cy="440" r="3" /><circle cx="176" cy="440" r="3" />
-    <circle cx="96" cy="480" r="3" /><circle cx="136" cy="480" r="3" /><circle cx="176" cy="480" r="3" />
-
-    <circle cx="904" cy="1480" r="3" /><circle cx="944" cy="1480" r="3" /><circle cx="984" cy="1480" r="3" />
-    <circle cx="904" cy="1520" r="3" /><circle cx="944" cy="1520" r="3" /><circle cx="984" cy="1520" r="3" />
-    <circle cx="904" cy="1560" r="3" /><circle cx="944" cy="1560" r="3" /><circle cx="984" cy="1560" r="3" />
+  <!-- Subtle atmospheric mist dust -->
+  <g fill="#CBE1F9">
+    <circle cx="195" cy="310" r="2.5" opacity="0.38" />
+    <circle cx="880" cy="270" r="3" opacity="0.32" />
+    <circle cx="310" cy="610" r="2" opacity="0.34" />
+    <circle cx="770" cy="540" r="2.5" opacity="0.4" />
+    <circle cx="160" cy="920" r="2" opacity="0.26" />
+    <circle cx="910" cy="840" r="2.5" opacity="0.28" />
+    <circle cx="240" cy="1410" r="2.5" opacity="0.22" />
+    <circle cx="820" cy="1490" r="3" opacity="0.22" />
   </g>
 
-  <!-- Crisp blue scrim for legibility without turning black -->
-  <linearGradient id="cScrim" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#05163A" stop-opacity="0.1" />
-    <stop offset="68%" stop-color="#04102C" stop-opacity="0.38" />
-    <stop offset="100%" stop-color="#030A1C" stop-opacity="0.86" />
+  <!-- Bottom smooth dark scrim -->
+  <linearGradient id="sScrim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#040810" stop-opacity="0" />
+    <stop offset="68%" stop-color="#040810" stop-opacity="0.46" />
+    <stop offset="100%" stop-color="#02050A" stop-opacity="0.92" />
   </linearGradient>
-  <rect width="1080" height="1920" fill="url(#cScrim)" />
+  <rect width="1080" height="1920" fill="url(#sScrim)" />
 </svg>

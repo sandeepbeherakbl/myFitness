@@ -64,22 +64,22 @@ const THEMES = {
     stampBg: 'rgba(249, 122, 66, 0.22)'
   },
   blue: {
-    label: 'Blue',
-    swatch: '#38BDF8',
+    label: 'Sapphire',
+    swatch: '#6E9FD4',
     bgImg: '/images/bg-blue.svg',
-    scrimTop: 'rgba(6, 24, 62, 0.16)',
-    scrimMid: 'rgba(5, 18, 46, 0.36)',
-    scrimBot: 'rgba(3, 10, 28, 0.84)',
-    glassBg: 'rgba(6, 22, 54, 0.48)',
-    border: 'rgba(125, 211, 252, 0.52)',
-    accent: '#38BDF8',
-    accentLight: '#E0F2FE',
-    accentGlow: 'rgba(56, 189, 248, 0.5)',
-    secondary: '#93C5FD',
-    text: '#F2F8FF',
-    muted: 'rgba(206, 232, 255, 0.76)',
-    crestBg: 'linear-gradient(155deg, rgba(56, 189, 248, 0.32), rgba(6, 22, 54, 0.78))',
-    stampBg: 'rgba(56, 189, 248, 0.24)'
+    scrimTop: 'rgba(10, 22, 42, 0.24)',
+    scrimMid: 'rgba(7, 15, 28, 0.46)',
+    scrimBot: 'rgba(4, 8, 16, 0.9)',
+    glassBg: 'rgba(10, 20, 36, 0.48)',
+    border: 'rgba(138, 182, 232, 0.4)',
+    accent: '#7AAAE0',
+    accentLight: '#D4E6FA',
+    accentGlow: 'rgba(110, 159, 212, 0.4)',
+    secondary: '#94BFE8',
+    text: '#F2F6FC',
+    muted: 'rgba(206, 222, 240, 0.72)',
+    crestBg: 'linear-gradient(155deg, rgba(122, 170, 224, 0.24), rgba(9, 17, 30, 0.78))',
+    stampBg: 'rgba(110, 159, 212, 0.2)'
   }
 };
 
