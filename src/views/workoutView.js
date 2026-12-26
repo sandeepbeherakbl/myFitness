@@ -295,7 +295,7 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
         </div>
         <div class="summary-strip-item">
           <span class="summary-strip-label">Active Programme</span>
-          <span class="summary-strip-val mono">Week ${workout.meta.currentWeek} / 24</span>
+          <span class="summary-strip-val mono">Week ${workout.meta.currentWeek} / ${workout.meta.durationWeeks || 12}</span>
         </div>
       </section>
 
@@ -600,17 +600,17 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
     `;
   } else if (activeSubTab === 'progression') {
     bodyHTML = `
-      <!-- Interactive 24-Week Selector -->
+      <!-- Interactive 12-Week Selector -->
       <div class="card card-gold" style="margin-bottom:20px;">
         <div class="card-header" style="margin-bottom:14px;">
           <div>
-            <div class="card-label">6-Month Periodization · Click a Phase to Activate</div>
+            <div class="card-label">Phase 1 · 3-Month Periodization (90 Days / 12 Weeks)</div>
             <h2 class="card-title">Training Progression Roadmap</h2>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="mono" style="font-size:12px; color:var(--text-muted);">Week</span>
             <select class="inline-select inline-select-sm mono" data-action="set-workout-week">
-              ${Array.from({ length: 24 }, (_, i) => i + 1)
+              ${Array.from({ length: workout.meta.durationWeeks || 12 }, (_, i) => i + 1)
                 .map((w) => `<option value="${w}" ${w === workout.meta.currentWeek ? 'selected' : ''}>Wk ${w}</option>`)
                 .join('')}
             </select>
@@ -728,7 +728,7 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
       </section>
 
       <section class="quote-callout">
-        <div class="card-label" style="color:var(--gold); margin-bottom:10px;">The Six-Month Objective</div>
+        <div class="card-label" style="color:var(--gold); margin-bottom:10px;">Phase 1 · 3-Month Objective</div>
         <blockquote>“${esc(workout.meta.objective)}”</blockquote>
       </section>
     `;

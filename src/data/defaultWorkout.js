@@ -1,9 +1,9 @@
 export function createDefaultWorkoutPlan() {
   return {
     meta: {
-      title: '6-Month Physique Transformation',
-      subtitle: 'Complete Workout & Cardio Programme',
-      durationWeeks: 24,
+      title: 'Phase 1 · 3-Month Transformation',
+      subtitle: '90-Day Workout, Cardio & Progression Plan',
+      durationWeeks: 12,
       currentWeek: 1,
       daysPerWeek: 6,
       gymTiming: '5:00 PM – 7:00 PM',
@@ -12,7 +12,7 @@ export function createDefaultWorkoutPlan() {
       stepsGoal: 10000,
       primaryGoal: 'Fat loss + muscle building.',
       objective:
-        'Build a broader upper body, stronger arms, chest and back, stronger legs, improved fitness and a smaller waist. The aim is to lose fat gradually while retaining and building muscle.'
+        'Over 90 days (3 months), build a broader upper body, stronger arms, chest and back, stronger legs, improved fitness and a smaller waist. At Day 90, review measurements, strength progress and liver-health markers before designing Phase 2.'
     },
     priorities: [
       'Reduce waist and belly measurements.',
@@ -307,58 +307,13 @@ export function createDefaultWorkoutPlan() {
         range: 'Month 3 (Wk 9–12)',
         startWeek: 9,
         endWeek: 12,
-        name: 'Month 3 · Overload',
-        strength: 'Progressive overload',
+        name: 'Month 3 · Overload & Review',
+        strength: 'Progressive overload; assess lifts & Day 90 review',
         cardio: '2 HIIT sessions if recovered',
         abs: '3 sessions',
         bullets: [
-          'Strength: Progressive overload',
+          'Strength: Progressive overload; review at Day 90',
           'Cardio: 2 HIIT sessions if recovered',
-          'Abs: 3 sessions'
-        ]
-      },
-      {
-        id: 'm4',
-        range: 'Month 4 (Wk 13–16)',
-        startWeek: 13,
-        endWeek: 16,
-        name: 'Month 4 · Hypertrophy',
-        strength: 'Build muscle and strength',
-        cardio: 'Maintain cardio',
-        abs: '3 sessions',
-        bullets: [
-          'Strength: Build muscle and strength',
-          'Cardio: Maintain cardio',
-          'Abs: 3 sessions'
-        ]
-      },
-      {
-        id: 'm5',
-        range: 'Month 5 (Wk 17–20)',
-        startWeek: 17,
-        endWeek: 20,
-        name: 'Month 5 · Retention',
-        strength: 'Maintain strength during fat loss',
-        cardio: '1–2 HIIT sessions',
-        abs: '3 sessions',
-        bullets: [
-          'Strength: Maintain strength during fat loss',
-          'Cardio: 1–2 HIIT sessions',
-          'Abs: 3 sessions'
-        ]
-      },
-      {
-        id: 'm6',
-        range: 'Month 6 (Wk 21–24)',
-        startWeek: 21,
-        endWeek: 24,
-        name: 'Month 6 · Consolidate',
-        strength: 'Consolidate strength and conditioning',
-        cardio: 'Adjust to recovery',
-        abs: '3 sessions',
-        bullets: [
-          'Strength: Consolidate strength and conditioning',
-          'Cardio: Adjust to recovery',
           'Abs: 3 sessions'
         ]
       }

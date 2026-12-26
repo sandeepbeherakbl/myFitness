@@ -129,6 +129,22 @@ class Store {
         }
       }
 
+      // Non-destructive v7 -> v8 migration: align Phase 1 workout plan to 3 months (90 days / 12 weeks)
+      if ((parsed.schemaVersion || 1) < 8) {
+        if (merged.workout) {
+          merged.workout.meta = {
+            ...def.workout.meta,
+            currentWeek: Math.max(1, Math.min(12, Number(merged.workout.meta?.currentWeek) || 1))
+          };
+          merged.workout.progressionPhases = def.workout.progressionPhases;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore storage write errors
+        }
+      }
+
       return merged;
     } catch {
       return createDefaultPlan();
@@ -386,7 +402,8 @@ class Store {
   }
 
   setProgressionWeek(week) {
-    this.state.workout.meta.currentWeek = Math.max(1, Math.min(24, Number(week) || 1));
+    const maxWeeks = this.state.workout?.meta?.durationWeeks || 12;
+    this.state.workout.meta.currentWeek = Math.max(1, Math.min(maxWeeks, Number(week) || 1));
     this.emit();
   }
 

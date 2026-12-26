@@ -1,7 +1,7 @@
 {
   "name": "myFitness — Physique Transformation Studio",
   "short_name": "myFitness",
-  "description": "Personal 90-day & 6-month physique transformation studio — dynamic diet, workout, Live Gym Mode, and Google Sheets sync.",
+  "description": "Personal 90-day (3-month) Phase 1 physique transformation studio — dynamic diet, workout, Live Gym Mode, and Google Sheets sync.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
