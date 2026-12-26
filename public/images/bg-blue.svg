@@ -1,81 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
   <defs>
-    <radialGradient id="bTop" cx="50%" cy="15%" r="64%">
-      <stop offset="0%" stop-color="#5CA8FF" stop-opacity="0.46" />
-      <stop offset="34%" stop-color="#1E4D94" stop-opacity="0.26" />
-      <stop offset="72%" stop-color="#081224" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="bCone" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#B8DAFF" stop-opacity="0.34" />
-      <stop offset="46%" stop-color="#3B82F6" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
+    <linearGradient id="cBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D3B8C" />
+      <stop offset="46%" stop-color="#082052" />
+      <stop offset="100%" stop-color="#040D24" />
     </linearGradient>
-    <radialGradient id="bMid" cx="50%" cy="56%" r="50%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
-      <stop offset="62%" stop-color="#11284F" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
+    <radialGradient id="cCyan" cx="82%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.58" />
+      <stop offset="45%" stop-color="#1D4ED8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#040D24" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="bBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A1426" />
-      <stop offset="50%" stop-color="#060B14" />
-      <stop offset="100%" stop-color="#03060B" />
+    <radialGradient id="cBot" cx="18%" cy="82%" r="56%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.48" />
+      <stop offset="55%" stop-color="#1E3A8A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#040D24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cRibbon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
+      <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.06" />
     </linearGradient>
-    <filter id="bBlur"><feGaussianBlur stdDeviation="24" /></filter>
-    <filter id="bGlow"><feGaussianBlur stdDeviation="6" /></filter>
+    <filter id="cSoft"><feGaussianBlur stdDeviation="28" /></filter>
+    <filter id="cLineGlow"><feGaussianBlur stdDeviation="5" /></filter>
   </defs>
 
-  <rect width="1080" height="1920" fill="url(#bBg)" />
-  <rect width="1080" height="1920" fill="url(#bTop)" />
-  <rect width="1080" height="1920" fill="url(#bMid)" />
+  <rect width="1080" height="1920" fill="url(#cBg)" />
+  <rect width="1080" height="1920" fill="url(#cCyan)" />
+  <rect width="1080" height="1920" fill="url(#cBot)" />
 
-  <!-- Overhead electric-blue volumetric spotlight cone -->
-  <polygon points="360,0 720,0 1000,1480 80,1480" fill="url(#bCone)" filter="url(#bBlur)" />
+  <!-- Sweeping diagonal aurora ribbons (completely distinct from plate motif) -->
+  <polygon points="-140,1280 1220,260 1220,540 -140,1560" fill="url(#cRibbon)" filter="url(#cSoft)" />
+  <polygon points="-100,1640 1200,660 1200,820 -100,1800" fill="url(#cRibbon)" filter="url(#cSoft)" opacity="0.7" />
 
-  <!-- Subtle precision architectural grid -->
-  <g stroke="#7CB8FF" stroke-opacity="0.065" stroke-width="1">
-    <line x1="180" y1="0" x2="180" y2="1920" />
-    <line x1="540" y1="0" x2="540" y2="1920" />
-    <line x1="900" y1="0" x2="900" y2="1920" />
-    <line x1="0" y1="480" x2="1080" y2="480" />
-    <line x1="0" y1="960" x2="1080" y2="960" />
-    <line x1="0" y1="1440" x2="1080" y2="1440" />
+  <!-- Sharp futuristic diagonal neon laser slashes -->
+  <g stroke="#7DD3FC" fill="none">
+    <line x1="-80" y1="1290" x2="1160" y2="270" stroke-width="3" stroke-opacity="0.5" filter="url(#cLineGlow)" />
+    <line x1="-80" y1="1290" x2="1160" y2="270" stroke-width="1.5" stroke-opacity="0.8" />
+    <line x1="-60" y1="1660" x2="1160" y2="680" stroke-width="2" stroke-opacity="0.35" />
+    <line x1="120" y1="1960" x2="1140" y2="1140" stroke-width="1.5" stroke-opacity="0.22" />
   </g>
 
-  <!-- Stylized Olympic Kettlebell / Plate Geometric Arc -->
-  <g transform="translate(540, 1060)" opacity="0.5">
-    <circle r="415" fill="#060C18" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="4" />
-    <circle r="360" fill="none" stroke="#93C5FD" stroke-opacity="0.14" stroke-width="16" stroke-dasharray="120 26" />
-    <circle r="270" fill="#040912" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="2" />
-    <circle r="165" fill="#081224" stroke="#93C5FD" stroke-opacity="0.2" stroke-width="2" />
-    <path d="M -296 -292 A 415 415 0 0 1 296 -292" fill="none" stroke="#BFDBFE" stroke-opacity="0.65" stroke-width="5" filter="url(#bGlow)" />
+  <!-- Abstract bold V-taper chevrons spanning width -->
+  <g fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.18">
+    <polyline points="80,820 540,1140 1000,820" />
+    <polyline points="80,900 540,1220 1000,900" />
+    <polyline points="80,980 540,1300 1000,980" />
+    <polyline points="80,1060 540,1380 1000,1060" />
   </g>
 
-  <!-- Diagonal sapphire speed rays -->
-  <g stroke="#60A5FA" stroke-opacity="0.12" stroke-width="2">
-    <line x1="-60" y1="1580" x2="520" y2="1000" />
-    <line x1="560" y1="1960" x2="1140" y2="1380" />
-    <line x1="0" y1="680" x2="340" y2="340" />
-    <line x1="740" y1="680" x2="1080" y2="340" />
+  <!-- Geometric dot matrix accents (top-left & bottom-right) -->
+  <g fill="#7DD3FC" opacity="0.26">
+    <circle cx="96" cy="400" r="3" /><circle cx="136" cy="400" r="3" /><circle cx="176" cy="400" r="3" />
+    <circle cx="96" cy="440" r="3" /><circle cx="136" cy="440" r="3" /><circle cx="176" cy="440" r="3" />
+    <circle cx="96" cy="480" r="3" /><circle cx="136" cy="480" r="3" /><circle cx="176" cy="480" r="3" />
+
+    <circle cx="904" cy="1480" r="3" /><circle cx="944" cy="1480" r="3" /><circle cx="984" cy="1480" r="3" />
+    <circle cx="904" cy="1520" r="3" /><circle cx="944" cy="1520" r="3" /><circle cx="984" cy="1520" r="3" />
+    <circle cx="904" cy="1560" r="3" /><circle cx="944" cy="1560" r="3" /><circle cx="984" cy="1560" r="3" />
   </g>
 
-  <!-- Cool mist particles -->
-  <g fill="#BFDBFE">
-    <circle cx="200" cy="300" r="3" opacity="0.48" />
-    <circle cx="880" cy="350" r="3.5" opacity="0.4" />
-    <circle cx="330" cy="640" r="2.5" opacity="0.42" />
-    <circle cx="770" cy="540" r="3" opacity="0.52" />
-    <circle cx="160" cy="880" r="2" opacity="0.34" />
-    <circle cx="910" cy="820" r="3.5" opacity="0.36" />
-    <circle cx="250" cy="1380" r="3" opacity="0.3" />
-    <circle cx="810" cy="1460" r="3.5" opacity="0.28" />
-    <circle cx="510" cy="230" r="2.5" opacity="0.56" />
-  </g>
-
-  <linearGradient id="bScrim" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#040810" stop-opacity="0" />
-    <stop offset="68%" stop-color="#040810" stop-opacity="0.48" />
-    <stop offset="100%" stop-color="#02050A" stop-opacity="0.93" />
+  <!-- Crisp blue scrim for legibility without turning black -->
+  <linearGradient id="cScrim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#05163A" stop-opacity="0.1" />
+    <stop offset="68%" stop-color="#04102C" stop-opacity="0.38" />
+    <stop offset="100%" stop-color="#030A1C" stop-opacity="0.86" />
   </linearGradient>
-  <rect width="1080" height="1920" fill="url(#bScrim)" />
+  <rect width="1080" height="1920" fill="url(#cScrim)" />
 </svg>

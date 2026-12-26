@@ -62,6 +62,7 @@ let prExerciseId = null;
 let prMetric = 'est1RM';
 let storyTheme = 'obsidian';
 let storyCustomPhoto = '';
+let storyMenuOpen = false;
 let selectedDate = getTodayISO();
 let sidebarOpen = false;
 let activeModal = null; // { type: 'detail' | 'meal' | 'measurement' | 'confirm' | 'exDetail' | 'exEditor', payload }
@@ -375,7 +376,7 @@ function renderModalRoot() {
   } else if (activeModal.type === 'measurement') {
     root.innerHTML = renderMeasurementModal(selectedDate);
   } else if (activeModal.type === 'story') {
-    const html = renderStoryPosterModal(store.state, selectedDate, storyTheme, storyCustomPhoto);
+    const html = renderStoryPosterModal(store.state, selectedDate, storyTheme, storyCustomPhoto, storyMenuOpen);
     if (root.querySelector('.px-poster')) {
       morphChildren(root, html);
     } else {
@@ -707,13 +708,20 @@ document.addEventListener('click', (e) => {
     }
 
     case 'open-story-poster':
+      storyMenuOpen = false;
       activeModal = { type: 'story', payload: null };
+      renderModalRoot();
+      break;
+
+    case 'toggle-story-menu':
+      storyMenuOpen = !storyMenuOpen;
       renderModalRoot();
       break;
 
     case 'set-story-theme':
       storyTheme = target.dataset.theme || 'obsidian';
       storyCustomPhoto = '';
+      storyMenuOpen = false;
       renderModalRoot();
       break;
 
@@ -1166,6 +1174,7 @@ document.addEventListener('change', (e) => {
     const reader = new FileReader();
     reader.onload = () => {
       storyCustomPhoto = String(reader.result || '');
+      storyMenuOpen = false;
       renderModalRoot();
       pushToast('Custom photo applied to your Story poster!');
     };

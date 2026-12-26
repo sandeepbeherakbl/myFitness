@@ -11,6 +11,7 @@ import { computeHeatmapData } from '../utils/analytics.js';
 const THEMES = {
   obsidian: {
     label: 'Gold',
+    swatch: '#D4AF72',
     bgImg: '/images/bg-obsidian.svg',
     scrimTop: 'rgba(10, 9, 7, 0.34)',
     scrimMid: 'rgba(9, 10, 12, 0.56)',
@@ -28,54 +29,57 @@ const THEMES = {
   },
   emerald: {
     label: 'Emerald',
+    swatch: '#4AD482',
     bgImg: '/images/bg-emerald.svg',
-    scrimTop: 'rgba(6, 15, 11, 0.34)',
-    scrimMid: 'rgba(5, 11, 8, 0.58)',
-    scrimBot: 'rgba(3, 7, 5, 0.93)',
-    glassBg: 'rgba(8, 16, 12, 0.46)',
-    border: 'rgba(136, 209, 164, 0.42)',
-    accent: '#7BD49D',
-    accentLight: '#D0F5DC',
-    accentGlow: 'rgba(123, 212, 157, 0.42)',
+    scrimTop: 'rgba(6, 36, 22, 0.2)',
+    scrimMid: 'rgba(5, 22, 14, 0.42)',
+    scrimBot: 'rgba(3, 12, 8, 0.88)',
+    glassBg: 'rgba(6, 24, 16, 0.5)',
+    border: 'rgba(110, 231, 164, 0.48)',
+    accent: '#5EE094',
+    accentLight: '#D2FBE2',
+    accentGlow: 'rgba(94, 224, 148, 0.45)',
     secondary: '#E7CFA0',
-    text: '#F2F7F4',
-    muted: 'rgba(215, 232, 222, 0.68)',
-    crestBg: 'linear-gradient(155deg, rgba(123, 212, 157, 0.26), rgba(8, 17, 12, 0.75))',
-    stampBg: 'rgba(123, 212, 157, 0.2)'
+    text: '#F2FAF5',
+    muted: 'rgba(212, 238, 222, 0.74)',
+    crestBg: 'linear-gradient(155deg, rgba(94, 224, 148, 0.28), rgba(6, 24, 16, 0.76))',
+    stampBg: 'rgba(94, 224, 148, 0.22)'
   },
   amber: {
     label: 'Amber',
+    swatch: '#F4723B',
     bgImg: '/images/bg-amber.svg',
-    scrimTop: 'rgba(22, 10, 7, 0.32)',
-    scrimMid: 'rgba(13, 8, 7, 0.56)',
-    scrimBot: 'rgba(7, 4, 4, 0.93)',
-    glassBg: 'rgba(18, 9, 7, 0.46)',
-    border: 'rgba(244, 152, 94, 0.44)',
-    accent: '#F49456',
-    accentLight: '#FFD5B5',
-    accentGlow: 'rgba(244, 148, 86, 0.45)',
-    secondary: '#F4C982',
-    text: '#FAF3EE',
-    muted: 'rgba(240, 220, 208, 0.68)',
-    crestBg: 'linear-gradient(155deg, rgba(244, 148, 86, 0.26), rgba(20, 9, 7, 0.76))',
-    stampBg: 'rgba(244, 148, 86, 0.22)'
+    scrimTop: 'rgba(48, 14, 8, 0.2)',
+    scrimMid: 'rgba(28, 10, 7, 0.44)',
+    scrimBot: 'rgba(14, 5, 4, 0.88)',
+    glassBg: 'rgba(28, 10, 7, 0.52)',
+    border: 'rgba(249, 138, 86, 0.48)',
+    accent: '#F97A42',
+    accentLight: '#FFD9C2',
+    accentGlow: 'rgba(249, 122, 66, 0.48)',
+    secondary: '#F5C478',
+    text: '#FDF4EE',
+    muted: 'rgba(245, 218, 204, 0.74)',
+    crestBg: 'linear-gradient(155deg, rgba(249, 122, 66, 0.28), rgba(32, 10, 7, 0.78))',
+    stampBg: 'rgba(249, 122, 66, 0.22)'
   },
   blue: {
     label: 'Blue',
+    swatch: '#38BDF8',
     bgImg: '/images/bg-blue.svg',
-    scrimTop: 'rgba(6, 14, 28, 0.34)',
-    scrimMid: 'rgba(5, 10, 20, 0.56)',
-    scrimBot: 'rgba(3, 6, 12, 0.93)',
-    glassBg: 'rgba(8, 16, 30, 0.46)',
-    border: 'rgba(116, 178, 255, 0.44)',
-    accent: '#63ADFF',
-    accentLight: '#CFE6FF',
-    accentGlow: 'rgba(99, 173, 255, 0.46)',
-    secondary: '#7BD4C2',
-    text: '#F2F6FC',
-    muted: 'rgba(208, 224, 244, 0.7)',
-    crestBg: 'linear-gradient(155deg, rgba(99, 173, 255, 0.28), rgba(8, 15, 29, 0.78))',
-    stampBg: 'rgba(99, 173, 255, 0.22)'
+    scrimTop: 'rgba(6, 24, 62, 0.16)',
+    scrimMid: 'rgba(5, 18, 46, 0.36)',
+    scrimBot: 'rgba(3, 10, 28, 0.84)',
+    glassBg: 'rgba(6, 22, 54, 0.48)',
+    border: 'rgba(125, 211, 252, 0.52)',
+    accent: '#38BDF8',
+    accentLight: '#E0F2FE',
+    accentGlow: 'rgba(56, 189, 248, 0.5)',
+    secondary: '#93C5FD',
+    text: '#F2F8FF',
+    muted: 'rgba(206, 232, 255, 0.76)',
+    crestBg: 'linear-gradient(155deg, rgba(56, 189, 248, 0.32), rgba(6, 22, 54, 0.78))',
+    stampBg: 'rgba(56, 189, 248, 0.24)'
   }
 };
 
@@ -130,7 +134,7 @@ export function gatherStoryStats(state, selectedDate) {
   };
 }
 
-export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian', customPhotoUrl = '') {
+export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian', customPhotoUrl = '', menuOpen = false) {
   const th = THEMES[themeKey] || THEMES.obsidian;
   const s = gatherStoryStats(state, selectedDate);
   const bgSrc = customPhotoUrl || th.bgImg;
@@ -268,31 +272,53 @@ export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian
           </div>
         </div>
 
-        <!-- External Controls (Not included in PNG) -->
+        <!-- External Minimal Controls with Hidden 3-Dot Theme Dropdown -->
         <div class="sp-controls no-print">
-          <div class="sp-themes">
-            ${Object.entries(THEMES)
-              .map(
-                ([key, t]) => `
-              <button
-                type="button"
-                class="sp-theme-btn ${themeKey === key && !customPhotoUrl ? 'active' : ''}"
-                data-action="set-story-theme"
-                data-theme="${key}"
-              >${esc(t.label)}</button>
-            `
-              )
-              .join('')}
-            <label class="sp-theme-btn ${customPhotoUrl ? 'active' : ''}" style="cursor:pointer;">
-              My Photo
-              <input type="file" accept="image/*" data-action="story-bg-upload" style="display:none;" />
-            </label>
-          </div>
-
           <div class="sp-actions">
             <button type="button" class="btn btn-sm btn-gold" data-action="download-story-png">
               ${icons.download(14)} Save Story PNG
             </button>
+
+            <div class="sp-menu-wrap">
+              <button
+                type="button"
+                class="btn btn-sm sp-dots-btn ${menuOpen ? 'open' : ''}"
+                data-action="toggle-story-menu"
+                aria-label="Theme & background options"
+                title="Change theme or upload photo"
+              >
+                <span class="sp-dots-icon">⋯</span>
+              </button>
+
+              ${menuOpen ? `
+                <div class="sp-dropdown" role="menu">
+                  <div class="sp-dd-label">Poster Theme</div>
+                  ${Object.entries(THEMES)
+                    .map(
+                      ([key, t]) => `
+                    <button
+                      type="button"
+                      class="sp-dd-item ${themeKey === key && !customPhotoUrl ? 'active' : ''}"
+                      data-action="set-story-theme"
+                      data-theme="${key}"
+                    >
+                      <span class="sp-swatch" style="background:${t.swatch}; box-shadow:0 0 8px ${t.swatch}80;"></span>
+                      <span>${esc(t.label)}</span>
+                      ${themeKey === key && !customPhotoUrl ? `<span class="sp-dd-check">${icons.check(12)}</span>` : ''}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                  <div class="sp-dd-sep"></div>
+                  <label class="sp-dd-item ${customPhotoUrl ? 'active' : ''}" style="cursor:pointer;">
+                    <span class="sp-swatch" style="background:linear-gradient(135deg,#fff,#94a3b8);"></span>
+                    <span>Upload My Photo</span>
+                    <input type="file" accept="image/*" data-action="story-bg-upload" style="display:none;" />
+                  </label>
+                </div>
+              ` : ''}
+            </div>
+
             <button type="button" class="btn btn-sm" data-action="close-modal">
               ${icons.close(14)} Close
             </button>
