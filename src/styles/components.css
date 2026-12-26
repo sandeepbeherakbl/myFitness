@@ -2660,45 +2660,51 @@
   font-weight: 400;
 }
 
-/* Open Editorial Gym Monument */
-.px-gym-monument {
+/* Matching Frosted-Glass Training Card (Clean 2-Column) */
+.px-train-card {
   position: relative;
   z-index: 5;
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 12px 13px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.px-gym-head {
+.px-train-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
-  margin-bottom: 6px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
-.px-gym-title {
+.px-train-title {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.1;
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.px-gym-pct {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 0.9;
+.px-train-pct-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-}
-
-.px-gym-pct span {
-  font-size: 16px;
-  opacity: 0.78;
 }
 
 .px-gym-track {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -2709,37 +2715,44 @@
   border-radius: 999px;
 }
 
-.px-stats-strip {
+.px-train-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
   border-top: 1px solid;
-  border-bottom: 1px solid;
-  padding: 8px 0;
-  text-align: center;
+  padding-top: 9px;
 }
 
-.px-stat-cell {
+.px-tm-cell {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
 }
 
-.px-stat-mid {
-  border-left: 1px solid;
-  border-right: 1px solid;
+.px-tm-divider {
+  width: 1px;
+  height: 28px;
+  opacity: 0.7;
+}
+
+.px-tm-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.px-tm-val small {
+  font-size: 11px;
+  font-weight: 400;
 }
 
 .px-stat-lbl {
   font-size: 7.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
-}
-
-.px-stat-val {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.1;
 }
 
 .px-pr-ribbon {

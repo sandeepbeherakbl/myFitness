@@ -211,32 +211,31 @@ export function renderStoryPosterModal(state, selectedDate, themeKey = 'obsidian
             </div>
           </div>
 
-          <!-- Gym Monument Block -->
-          <div class="px-gym-monument">
-            <div class="px-gym-head">
+          <!-- Training Summary (Matching Frosted Glass Card — Clean & Professional) -->
+          <div class="px-train-card" style="background:${th.glassBg}; border-color:${th.border};">
+            <div class="px-train-head">
               <div style="min-width:0;">
-                <div class="px-micro-head" style="color:${th.accent};">TRAINING COMPLETED</div>
-                <div class="px-gym-title" style="color:${th.text};">${esc(s.workoutTitle)}</div>
+                <div class="px-micro-head" style="color:${th.accent};">${s.isRecovery ? 'RECOVERY DAY' : 'TRAINING'}</div>
+                <div class="px-train-title" style="color:${th.text};">${esc(s.workoutTitle)}</div>
               </div>
-              <div class="px-gym-pct" style="color:${th.accentLight}; text-shadow:0 0 18px ${th.accentGlow};">${s.wPct}<span>%</span></div>
+              <div class="px-train-pct-pill" style="color:${th.accentLight}; border-color:${th.border}; background:${th.stampBg};">
+                ${s.wPct}%
+              </div>
             </div>
 
             <div class="px-gym-track">
-              <span style="width:${s.wPct}%; background:linear-gradient(90deg, ${th.accent}, ${th.accentLight}); box-shadow:0 0 14px ${th.accentGlow};"></span>
+              <span style="width:${s.wPct}%; background:linear-gradient(90deg, ${th.accent}, ${th.accentLight}); box-shadow:0 0 12px ${th.accentGlow};"></span>
             </div>
 
-            <div class="px-stats-strip" style="border-color:${th.border};">
-              <div class="px-stat-cell">
-                <span class="px-stat-lbl" style="color:${th.muted};">LIFTS</span>
-                <span class="px-stat-val">${s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`}</span>
+            <div class="px-train-metrics" style="border-color:${th.border};">
+              <div class="px-tm-cell">
+                <span class="px-stat-lbl" style="color:${th.muted};">EXERCISES</span>
+                <span class="px-tm-val" style="color:${th.text};">${s.isRecovery ? 'REST' : `${s.wDone} <small style="color:${th.muted};">/ ${s.wTotal}</small>`}</span>
               </div>
-              <div class="px-stat-cell px-stat-mid" style="border-color:${th.border};">
-                <span class="px-stat-lbl" style="color:${th.muted};">CARDIO</span>
-                <span class="px-stat-val">${esc(s.cardioLabel)}</span>
-              </div>
-              <div class="px-stat-cell">
+              <div class="px-tm-divider" style="background:${th.border};"></div>
+              <div class="px-tm-cell">
                 <span class="px-stat-lbl" style="color:${th.muted};">STEPS</span>
-                <span class="px-stat-val">${s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : s.steps}</span>
+                <span class="px-tm-val" style="color:${th.text};">${s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : formatNumber(s.steps)}</span>
               </div>
             </div>
 
@@ -506,74 +505,94 @@ export async function exportStoryPosterPNG(state, selectedDate, themeKey = 'obsi
     ctx.fill();
   });
 
-  // Gym Monument (Open Typography — No Heavy Box)
-  const gY = 1320;
+  // Training Frosted-Glass Card (Matches Calorie Band — Clean 2-Column Layout, Zero Cardio Clutter)
+  const gY = 1265;
+  const gH = s.prsToday > 0 ? 450 : 372;
+  roundRectPath(ctx, bandX, gY, bandW, gH, 40);
+  ctx.fillStyle = th.glassBg;
+  ctx.fill();
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  const innerX = bandX + 52;
+  const innerW = bandW - 104;
+
   ctx.textAlign = 'left';
   ctx.fillStyle = th.accent;
-  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText('TRAINING COMPLETED', bandX + 6, gY);
+  ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText(s.isRecovery ? 'RECOVERY DAY' : 'TRAINING', innerX, gY + 68);
 
+  // Truncate cleanly if long split title
+  const maxTitleW = innerW - 165;
+  ctx.font = '500 50px Georgia, serif';
+  let displayTitle = s.workoutTitle;
+  while (displayTitle.length > 6 && ctx.measureText(displayTitle).width > maxTitleW) {
+    displayTitle = displayTitle.slice(0, -1).trimEnd();
+  }
+  if (displayTitle !== s.workoutTitle) displayTitle += '…';
   ctx.fillStyle = th.text;
-  ctx.font = '500 58px Georgia, serif';
-  ctx.fillText(s.workoutTitle.slice(0, 24), bandX + 6, gY + 68);
+  ctx.fillText(displayTitle, innerX, gY + 132);
 
-  ctx.textAlign = 'right';
+  // Crisp % badge pill on top right
+  const pctTxt = `${s.wPct}%`;
+  ctx.font = '700 32px ui-monospace, Menlo, monospace';
+  const pwBadge = ctx.measureText(pctTxt).width + 52;
+  roundRectPath(ctx, bandX + bandW - 52 - pwBadge, gY + 80, pwBadge, 64, 32);
+  ctx.fillStyle = th.stampBg;
+  ctx.fill();
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 2;
+  ctx.stroke();
   ctx.fillStyle = th.accentLight;
-  ctx.font = '600 84px Georgia, serif';
-  ctx.fillText(`${s.wPct}%`, bandX + bandW - 6, gY + 72);
+  ctx.textAlign = 'center';
+  ctx.fillText(pctTxt, bandX + bandW - 52 - pwBadge / 2, gY + 123);
 
-  // Full-width glowing completion bar
-  roundRectPath(ctx, bandX, gY + 110, bandW, 16, 8);
+  // Glowing progress bar
+  roundRectPath(ctx, innerX, gY + 178, innerW, 14, 7);
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
   ctx.fill();
-  const gf = ctx.createLinearGradient(bandX, 0, bandX + bandW, 0);
+  const gf = ctx.createLinearGradient(innerX, 0, innerX + innerW, 0);
   gf.addColorStop(0, th.accent);
   gf.addColorStop(1, th.accentLight);
-  roundRectPath(ctx, bandX, gY + 110, Math.max(12, bandW * (s.wPct / 100)), 16, 8);
+  roundRectPath(ctx, innerX, gY + 178, Math.max(12, innerW * (s.wPct / 100)), 14, 7);
   ctx.fillStyle = gf;
   ctx.fill();
 
-  // 3-Column Hairline Stats Strip
-  const stY = gY + 185;
+  // Clean hairline + 2-column executive metrics (EXERCISES | STEPS)
+  const mTop = gY + 224;
   ctx.strokeStyle = th.border;
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(bandX, stY - 22); ctx.lineTo(bandX + bandW, stY - 22); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(bandX, stY + 112); ctx.lineTo(bandX + bandW, stY + 112); ctx.stroke();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(innerX, mTop); ctx.lineTo(innerX + innerW, mTop); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W / 2, mTop + 26); ctx.lineTo(W / 2, mTop + 114); ctx.stroke();
 
-  const cols = [
-    ['LIFTS', s.isRecovery ? 'REST' : `${s.wDone}/${s.wTotal}`],
-    ['CARDIO', s.cardioLabel],
-    ['STEPS', s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : String(s.steps)]
-  ];
-  cols.forEach(([lbl, val], i) => {
-    const cx = bandX + (bandW / 3) * i + bandW / 6;
-    if (i > 0) {
-      ctx.beginPath();
-      ctx.moveTo(bandX + (bandW / 3) * i, stY);
-      ctx.lineTo(bandX + (bandW / 3) * i, stY + 90);
-      ctx.stroke();
-    }
-    ctx.textAlign = 'center';
-    ctx.fillStyle = th.muted;
-    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(lbl, cx, stY + 22);
-    ctx.fillStyle = th.text;
-    ctx.font = '600 52px ui-monospace, Menlo, monospace';
-    ctx.fillText(val, cx, stY + 82);
-  });
+  const leftCX = innerX + innerW * 0.25;
+  const rightCX = innerX + innerW * 0.75;
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = th.muted;
+  ctx.font = '700 20px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('EXERCISES', leftCX, mTop + 44);
+  ctx.fillText('STEPS', rightCX, mTop + 44);
+
+  ctx.fillStyle = th.text;
+  ctx.font = '600 54px ui-monospace, Menlo, monospace';
+  ctx.fillText(s.isRecovery ? 'REST' : `${s.wDone} / ${s.wTotal}`, leftCX, mTop + 108);
+  ctx.fillText(s.steps >= 1000 ? `${(s.steps / 1000).toFixed(1)}k` : formatNumber(s.steps), rightCX, mTop + 108);
 
   if (s.prsToday > 0) {
     const prTxt = `★  ${s.prsToday} NEW PR${s.prsToday > 1 ? 'S' : ''} UNLOCKED`;
-    ctx.font = '700 24px -apple-system, sans-serif';
-    const pw = ctx.measureText(prTxt).width + 64;
-    roundRectPath(ctx, W / 2 - pw / 2, stY + 148, pw, 58, 29);
+    ctx.font = '700 23px -apple-system, sans-serif';
+    const prw = ctx.measureText(prTxt).width + 64;
+    roundRectPath(ctx, W / 2 - prw / 2, gY + 362, prw, 56, 28);
     ctx.fillStyle = th.stampBg;
     ctx.fill();
     ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = th.accentLight;
     ctx.textAlign = 'center';
-    ctx.fillText(prTxt, W / 2, stY + 186);
+    ctx.fillText(prTxt, W / 2, gY + 398);
   }
 
   // Footer
