@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="bTop" cx="50%" cy="15%" r="64%">
+      <stop offset="0%" stop-color="#5CA8FF" stop-opacity="0.46" />
+      <stop offset="34%" stop-color="#1E4D94" stop-opacity="0.26" />
+      <stop offset="72%" stop-color="#081224" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bCone" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#B8DAFF" stop-opacity="0.34" />
+      <stop offset="46%" stop-color="#3B82F6" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="bMid" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
+      <stop offset="62%" stop-color="#11284F" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#040810" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1426" />
+      <stop offset="50%" stop-color="#060B14" />
+      <stop offset="100%" stop-color="#03060B" />
+    </linearGradient>
+    <filter id="bBlur"><feGaussianBlur stdDeviation="24" /></filter>
+    <filter id="bGlow"><feGaussianBlur stdDeviation="6" /></filter>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#bBg)" />
+  <rect width="1080" height="1920" fill="url(#bTop)" />
+  <rect width="1080" height="1920" fill="url(#bMid)" />
+
+  <!-- Overhead electric-blue volumetric spotlight cone -->
+  <polygon points="360,0 720,0 1000,1480 80,1480" fill="url(#bCone)" filter="url(#bBlur)" />
+
+  <!-- Subtle precision architectural grid -->
+  <g stroke="#7CB8FF" stroke-opacity="0.065" stroke-width="1">
+    <line x1="180" y1="0" x2="180" y2="1920" />
+    <line x1="540" y1="0" x2="540" y2="1920" />
+    <line x1="900" y1="0" x2="900" y2="1920" />
+    <line x1="0" y1="480" x2="1080" y2="480" />
+    <line x1="0" y1="960" x2="1080" y2="960" />
+    <line x1="0" y1="1440" x2="1080" y2="1440" />
+  </g>
+
+  <!-- Stylized Olympic Kettlebell / Plate Geometric Arc -->
+  <g transform="translate(540, 1060)" opacity="0.5">
+    <circle r="415" fill="#060C18" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="4" />
+    <circle r="360" fill="none" stroke="#93C5FD" stroke-opacity="0.14" stroke-width="16" stroke-dasharray="120 26" />
+    <circle r="270" fill="#040912" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="2" />
+    <circle r="165" fill="#081224" stroke="#93C5FD" stroke-opacity="0.2" stroke-width="2" />
+    <path d="M -296 -292 A 415 415 0 0 1 296 -292" fill="none" stroke="#BFDBFE" stroke-opacity="0.65" stroke-width="5" filter="url(#bGlow)" />
+  </g>
+
+  <!-- Diagonal sapphire speed rays -->
+  <g stroke="#60A5FA" stroke-opacity="0.12" stroke-width="2">
+    <line x1="-60" y1="1580" x2="520" y2="1000" />
+    <line x1="560" y1="1960" x2="1140" y2="1380" />
+    <line x1="0" y1="680" x2="340" y2="340" />
+    <line x1="740" y1="680" x2="1080" y2="340" />
+  </g>
+
+  <!-- Cool mist particles -->
+  <g fill="#BFDBFE">
+    <circle cx="200" cy="300" r="3" opacity="0.48" />
+    <circle cx="880" cy="350" r="3.5" opacity="0.4" />
+    <circle cx="330" cy="640" r="2.5" opacity="0.42" />
+    <circle cx="770" cy="540" r="3" opacity="0.52" />
+    <circle cx="160" cy="880" r="2" opacity="0.34" />
+    <circle cx="910" cy="820" r="3.5" opacity="0.36" />
+    <circle cx="250" cy="1380" r="3" opacity="0.3" />
+    <circle cx="810" cy="1460" r="3.5" opacity="0.28" />
+    <circle cx="510" cy="230" r="2.5" opacity="0.56" />
+  </g>
+
+  <linearGradient id="bScrim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#040810" stop-opacity="0" />
+    <stop offset="68%" stop-color="#040810" stop-opacity="0.48" />
+    <stop offset="100%" stop-color="#02050A" stop-opacity="0.93" />
+  </linearGradient>
+  <rect width="1080" height="1920" fill="url(#bScrim)" />
+</svg>

@@ -59,6 +59,23 @@ const THEMES = {
     muted: 'rgba(240, 220, 208, 0.68)',
     crestBg: 'linear-gradient(155deg, rgba(244, 148, 86, 0.26), rgba(20, 9, 7, 0.76))',
     stampBg: 'rgba(244, 148, 86, 0.22)'
+  },
+  blue: {
+    label: 'Blue',
+    bgImg: '/images/bg-blue.svg',
+    scrimTop: 'rgba(6, 14, 28, 0.34)',
+    scrimMid: 'rgba(5, 10, 20, 0.56)',
+    scrimBot: 'rgba(3, 6, 12, 0.93)',
+    glassBg: 'rgba(8, 16, 30, 0.46)',
+    border: 'rgba(116, 178, 255, 0.44)',
+    accent: '#63ADFF',
+    accentLight: '#CFE6FF',
+    accentGlow: 'rgba(99, 173, 255, 0.46)',
+    secondary: '#7BD4C2',
+    text: '#F2F6FC',
+    muted: 'rgba(208, 224, 244, 0.7)',
+    crestBg: 'linear-gradient(155deg, rgba(99, 173, 255, 0.28), rgba(8, 15, 29, 0.78))',
+    stampBg: 'rgba(99, 173, 255, 0.22)'
   }
 };
 

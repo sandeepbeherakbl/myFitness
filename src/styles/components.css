@@ -2785,7 +2785,10 @@
 
 .sp-themes {
   display: inline-flex;
-  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 24px);
+  gap: 4px;
   padding: 4px;
   border-radius: 999px;
   background: rgba(16, 18, 22, 0.88);
