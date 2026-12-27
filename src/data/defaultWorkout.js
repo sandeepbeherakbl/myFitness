@@ -6,7 +6,7 @@ export function createDefaultWorkoutPlan() {
       durationWeeks: 12,
       currentWeek: 1,
       daysPerWeek: 6,
-      gymTiming: '5:00 PM – 7:00 PM',
+      gymTiming: '6:00 AM – 8:00 AM',
       stepsMin: 8000,
       stepsMax: 12000,
       stepsGoal: 10000,
@@ -328,16 +328,18 @@ export function createDefaultWorkoutPlan() {
       'Reduce volume if fatigue or performance deterioration persists.'
     ],
     dailyRoutine: [
-      { time: '6:30 AM', activity: 'Wake up' },
-      { time: 'Morning', activity: 'Breakfast and daily routine' },
-      { time: '4:00 PM', activity: 'Pre-workout meal' },
-      { time: '5:00 PM', activity: 'Gym warm-up' },
-      { time: '5:10 PM', activity: 'Strength training' },
-      { time: '6:35 PM', activity: 'Cardio or HIIT' },
-      { time: '6:50 PM', activity: 'Abs (when scheduled) or cool-down' },
-      { time: '7:00 PM', activity: 'Finish gym' },
-      { time: 'After gym', activity: 'Dinner' },
-      { time: '10:30 PM', activity: 'Sleep (7–9 hours)' }
+      { time: '5:15 AM', activity: 'Wake up and drink water' },
+      { time: '5:20 AM', activity: 'Pre-workout banana & optional black coffee' },
+      { time: '5:40 AM', activity: 'Leave for gym' },
+      { time: '6:00–8:00 AM', activity: 'Gym (strength + cardio / abs)' },
+      { time: '8:00–8:20 AM', activity: 'Travel back home' },
+      { time: '8:30 AM', activity: 'Post-workout oats shake' },
+      { time: '10:30 AM', activity: 'ABC juice + protein snack' },
+      { time: '1:00 PM', activity: 'Lunch' },
+      { time: '4:30 PM', activity: 'Evening snack' },
+      { time: '7:30 PM', activity: 'Dinner' },
+      { time: '9:15 PM', activity: 'Curd and flaxseed' },
+      { time: '9:45–10:00 PM', activity: 'Target bedtime (7–9 hours sleep)' }
     ],
     monthlyTracking: [
       { metric: 'Weight', start: '86 kg', cadence: 'Weekly average' },

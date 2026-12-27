@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 export const DEFAULT_START_DATE = '2027-01-04';
 
 import { createDefaultWorkoutPlan } from './defaultWorkout.js';
@@ -17,12 +17,12 @@ export function createDefaultPlan() {
     meta: {
       brandName: 'myFitness',
       phaseTitle: 'Phase 1',
-      phaseSubtitle: 'Fat Loss · Muscle Retention · Liver Health',
+      phaseSubtitle: '12-Week Fat Loss · Muscle Building · Skin-Support Nutrition',
       startDate: DEFAULT_START_DATE,
       durationDays: 90,
       reviewCycleDays: 21,
       objective:
-        'The objective is not simply to become lighter. It is to become stronger, healthier and more muscular.'
+        'The goal is not simply to weigh less. The goal is to build a stronger, more muscular physique while improving fitness and maintaining sustainable eating habits.'
     },
     baseline: {
       weight: 86,
@@ -30,9 +30,9 @@ export function createDefaultPlan() {
       biceps: 13,
       waist: 38,
       belly: 41,
-      gymTiming: '5:00 PM – 7:00 PM',
-      wakeUp: '6:30 AM',
-      bedtime: '10:30 PM'
+      gymTiming: '6:00 AM – 8:00 AM',
+      wakeUp: '5:15 AM',
+      bedtime: '9:45–10:00 PM'
     },
     progressTargets: [
       {
@@ -79,20 +79,20 @@ export function createDefaultPlan() {
     targets: {
       calories: 2350,
       protein: 155,
-      carbs: 265,
+      carbs: 260,
       fat: 70,
       fibreMin: 30,
       fibreMax: 38,
       waterMinL: 2.5,
       waterMaxL: 3.5,
       waterGoalL: 3.0,
-      note: 'Macro-derived calories are approximately 2,310 kcal (P×4 + C×4 + F×9). The small difference from the practical calorie target is due to rounding and food-label variation. Start at ~2,350 kcal and review 7-day average body weight after 21 days.'
+      note: 'Starting planning targets (~2,350 kcal, 150–160 g protein, ~250–270 g carbs, ~65–75 g fat, 30–38 g fibre). Actual intake depends on paneer fat content, chicken/fish selection, cooking oil, food brands and portion weights. Review weekly weight trend after 2–3 weeks.'
     },
     meals: [
       {
         id: 'wake-water',
-        time: '6:30 AM',
-        sortMinutes: 390,
+        time: '5:15 AM',
+        sortMinutes: 315,
         title: 'Wake Up Hydration',
         category: 'hydration',
         isWorkout: false,
@@ -103,73 +103,73 @@ export function createDefaultPlan() {
         vegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
         nonVegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
         waterBonusMl: 350,
-        notes: 'Room-temperature or lukewarm water immediately after waking.'
+        notes: 'Hydrate right after waking at 5:15 AM before leaving for the gym.'
       },
       {
-        id: 'black-coffee',
-        time: '6:45 AM',
-        sortMinutes: 405,
-        title: 'Black Coffee',
-        category: 'beverage',
+        id: 'pre-workout',
+        time: '5:20 AM',
+        sortMinutes: 320,
+        title: 'Pre-Workout',
+        category: 'snack',
         isWorkout: false,
         officePack: false,
-        vegText: '150–200 ml, no sugar',
-        nonVegText: '150–200 ml, no sugar',
+        vegText: '1 small banana + optional black coffee (no sugar)',
+        nonVegText: '1 small banana + optional black coffee (no sugar)',
         sameBoth: true,
-        vegMacros: { kcal: 5, protein: 0, carbs: 1, fat: 0, fibre: 0 },
-        nonVegMacros: { kcal: 5, protein: 0, carbs: 1, fat: 0, fibre: 0 },
+        vegMacros: { kcal: 95, protein: 1, carbs: 24, fat: 0.3, fibre: 2.5 },
+        nonVegMacros: { kcal: 95, protein: 1, carbs: 24, fat: 0.3, fibre: 2.5 },
         waterBonusMl: 0,
-        notes: 'Zero sugar, honey, creamer or syrups.'
+        notes: 'Leave for gym at 5:40 AM. Keep this meal light so you can train comfortably at 6:00 AM.'
+      },
+      {
+        id: 'workout',
+        time: '6:00 AM – 8:00 AM',
+        sortMinutes: 360,
+        title: 'Morning Gym Session',
+        category: 'training',
+        isWorkout: true,
+        officePack: false,
+        vegText: 'Strength training + cardio / abs (travel back home 8:00–8:20 AM)',
+        nonVegText: 'Strength training + cardio / abs (travel back home 8:00–8:20 AM)',
+        sameBoth: true,
+        vegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
+        nonVegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
+        waterBonusMl: 0,
+        notes: 'Sip water steadily between sets. Travel back home from 8:00–8:20 AM.'
       },
       {
         id: 'breakfast-shake',
-        time: '7:00 AM',
-        sortMinutes: 420,
-        title: 'Breakfast Shake',
-        category: 'meal',
-        isWorkout: false,
-        officePack: false,
-        recipeId: 'breakfast-shake',
-        vegText: '250 ml toned milk + 40 g oats + 100 g banana + 10 g almonds + 5 g walnuts + 5 g chia',
-        nonVegText: '250 ml toned milk + 40 g oats + 100 g banana + 10 g almonds + 5 g walnuts + 5 g chia',
-        sameBoth: true,
-        vegMacros: { kcal: 455, protein: 17, carbs: 60, fat: 18, fibre: 8.5 },
-        nonVegMacros: { kcal: 455, protein: 17, carbs: 60, fat: 18, fibre: 8.5 },
-        waterBonusMl: 0,
-        notes: 'Blend everything together. No added sugar, honey or syrup. Oats measured dry.'
-      },
-      {
-        id: 'abc-blend',
-        time: '9:30 AM',
-        sortMinutes: 570,
-        title: 'ABC Blend',
+        time: '8:30 AM',
+        sortMinutes: 510,
+        title: 'Post-Workout Oats Shake',
         category: 'blend',
         isWorkout: false,
         officePack: false,
-        recipeId: 'abc-blend',
-        vegText: '50 g apple + 50 g beetroot + 50 g carrot + water (whole, unstrained)',
-        nonVegText: '50 g apple + 50 g beetroot + 50 g carrot + water (whole, unstrained)',
+        recipeId: 'breakfast-shake',
+        vegText: '250 ml toned milk + 40 g oats + 80–100 g banana + 5 g almonds + 5 g walnuts + 5 g chia seeds',
+        nonVegText: '250 ml toned milk + 40 g oats + 80–100 g banana + 5 g almonds + 5 g walnuts + 5 g chia seeds',
         sameBoth: true,
-        vegMacros: { kcal: 70, protein: 1.5, carbs: 17, fat: 0.3, fibre: 3 },
-        nonVegMacros: { kcal: 70, protein: 1.5, carbs: 17, fat: 0.3, fibre: 3 },
-        waterBonusMl: 150,
-        notes: 'Blend whole without straining to retain pulp and fibre. Nutritious addition, not a liver detox.'
+        vegMacros: { kcal: 420, protein: 16, carbs: 57, fat: 15, fibre: 7.5 },
+        nonVegMacros: { kcal: 420, protein: 16, carbs: 57, fat: 15, fibre: 7.5 },
+        waterBonusMl: 0,
+        notes: 'Blend everything together. No added sugar and no need for additional plain milk separately. Oats measured dry.'
       },
       {
-        id: 'protein-snack',
+        id: 'skin-protein-meal',
         time: '10:30 AM',
         sortMinutes: 630,
-        title: 'Protein Snack',
-        category: 'snack',
+        title: 'ABC Juice + Protein Snack',
+        category: 'meal',
         isWorkout: false,
         officePack: true,
-        vegText: '150 g low-fat paneer + cucumber',
-        nonVegText: '2 whole eggs + 3 egg whites + 150 g guava',
+        recipeId: 'abc-blend',
+        vegText: 'ABC juice (50 g apple + 50 g beetroot + 50 g carrot + water) + 150 g low-fat paneer',
+        nonVegText: 'ABC juice (50 g apple + 50 g beetroot + 50 g carrot + water) + 2 whole eggs + 3 egg whites',
         sameBoth: false,
-        vegMacros: { kcal: 265, protein: 28, carbs: 8, fat: 13, fibre: 1.5 },
-        nonVegMacros: { kcal: 295, protein: 24, carbs: 23, fat: 10.5, fibre: 8 },
-        waterBonusMl: 0,
-        notes: 'Carry in container on office days (10 AM–2 PM). Reconcile paneer/egg label macros.'
+        vegMacros: { kcal: 335, protein: 29.5, carbs: 25, fat: 13.3, fibre: 4.5 },
+        nonVegMacros: { kcal: 295, protein: 25.5, carbs: 18, fat: 10.8, fibre: 3 },
+        waterBonusMl: 125,
+        notes: 'Blend ABC whole with optional lemon juice; drink unstrained with no sugar or honey. Carry protein in a container on office days.'
       },
       {
         id: 'lunch',
@@ -180,84 +180,68 @@ export function createDefaultPlan() {
         isWorkout: false,
         officePack: true,
         rotationSlot: 'lunch',
-        vegText: '70 g dry soy chunks + 100 g cooked dal + 100 g cooked rice + 200 g vegetables',
-        nonVegText: '180 g raw chicken + 100 g cooked dal + 100 g cooked rice + 200 g vegetables',
+        vegText: '60–70 g dry soy chunks + 120 g cooked rice + 100 g cooked dal + 200 g mixed vegetables + 1 small bowl salad',
+        nonVegText: '180 g raw chicken + 120 g cooked rice + 100 g cooked dal + 200 g mixed vegetables + 1 small bowl salad',
         sameBoth: false,
-        vegMacros: { kcal: 580, protein: 44, carbs: 76, fat: 9, fibre: 10 },
-        nonVegMacros: { kcal: 555, protein: 46, carbs: 58, fat: 14, fibre: 7 },
+        vegMacros: { kcal: 600, protein: 44, carbs: 81, fat: 9, fibre: 12 },
+        nonVegMacros: { kcal: 585, protein: 47, carbs: 63, fat: 14, fibre: 8 },
         waterBonusMl: 0,
-        notes: 'Rice & dal measured after cooking. Soy chunks measured dry. Chicken/fish measured raw. Measure oil separately.'
+        notes: 'Rice & dal measured after cooking; soy chunks measured dry (soak & cook properly); chicken measured raw (grilled/boiled/lightly cooked). Measure oil.'
       },
       {
-        id: 'pre-workout',
-        time: '4:15 PM',
-        sortMinutes: 975,
-        title: 'Pre-Workout',
+        id: 'evening-snack',
+        time: '4:30 PM',
+        sortMinutes: 990,
+        title: 'Evening Snack',
         category: 'snack',
         isWorkout: false,
         officePack: true,
-        vegText: '1 banana + 20 g roasted chana',
-        nonVegText: '1 banana + 20 g roasted chana',
+        vegText: '25–30 g roasted chana + 1 seasonal fruit (guava, orange or apple)',
+        nonVegText: '25–30 g roasted chana + 1 seasonal fruit (guava, orange or apple)',
         sameBoth: true,
-        vegMacros: { kcal: 175, protein: 5, carbs: 36, fat: 1.5, fibre: 4.5 },
-        nonVegMacros: { kcal: 175, protein: 5, carbs: 36, fat: 1.5, fibre: 4.5 },
+        vegMacros: { kcal: 175, protein: 6, carbs: 33, fat: 2, fibre: 7 },
+        nonVegMacros: { kcal: 175, protein: 6, carbs: 33, fat: 2, fibre: 7 },
         waterBonusMl: 0,
-        notes: 'Keep ready ahead of time so you never enter the 5 PM session under-fueled.'
-      },
-      {
-        id: 'workout',
-        time: '5:00 PM – 7:00 PM',
-        sortMinutes: 1020,
-        title: 'Strength Training',
-        category: 'training',
-        isWorkout: true,
-        officePack: false,
-        vegText: 'Progressive resistance training (Workout plan coming next)',
-        nonVegText: 'Progressive resistance training (Workout plan coming next)',
-        sameBoth: true,
-        vegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
-        nonVegMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 },
-        waterBonusMl: 0,
-        notes: 'Sip water steadily between sets. Focus on gradual strength progression.'
+        notes: 'Prefer whole fruit over juice for better fibre intake. Pair with water.'
       },
       {
         id: 'dinner',
         time: '7:30 PM',
         sortMinutes: 1170,
-        title: 'Post-Workout Dinner',
+        title: 'Dinner',
         category: 'meal',
         isWorkout: false,
         officePack: false,
         rotationSlot: 'dinner',
-        vegText: '150–180 g paneer + 60 g atta + 200 g vegetables',
-        nonVegText: '180 g raw chicken or fish + 60 g atta + 200 g vegetables',
+        vegText: '180 g low-fat paneer + 2 medium rotis (60 g atta) + 200 g mixed vegetables',
+        nonVegText: '180 g raw chicken or fish + 2 medium rotis (60 g atta) + 200 g mixed vegetables',
         sameBoth: false,
-        vegMacros: { kcal: 555, protein: 37, carbs: 49, fat: 21, fibre: 6 },
-        nonVegMacros: { kcal: 525, protein: 42, carbs: 49, fat: 16, fibre: 6 },
+        vegMacros: { kcal: 565, protein: 39, carbs: 50, fat: 22, fibre: 7 },
+        nonVegMacros: { kcal: 530, protein: 43, carbs: 49, fat: 16, fibre: 6.5 },
         waterBonusMl: 0,
-        notes: 'Atta measured dry. Chicken/fish measured raw. Measure cooking oil separately. Reconcile paneer label macros.'
+        notes: 'Atta measured dry (60 g total for 2 medium rotis). Chicken/fish measured raw. Use limited oil — prefer grilled, sautéed or home-cooked.'
       },
       {
         id: 'final-snack',
         time: '9:15 PM',
         sortMinutes: 1275,
-        title: 'Final Snack',
+        title: 'Before Bed',
         category: 'snack',
         isWorkout: false,
         officePack: false,
-        vegText: '200 g high-protein strained curd + 5 g ground flaxseed',
-        nonVegText: '200 g high-protein curd + 5 g ground flaxseed',
-        sameBoth: false,
-        vegMacros: { kcal: 195, protein: 20, carbs: 9, fat: 8, fibre: 1.5 },
-        nonVegMacros: { kcal: 195, protein: 20, carbs: 9, fat: 8, fibre: 1.5 },
+        vegText: '200 g plain curd + 5 g ground flaxseed',
+        nonVegText: '200 g plain curd + 5 g ground flaxseed',
+        sameBoth: true,
+        vegMacros: { kcal: 165, protein: 11, carbs: 10, fat: 9, fibre: 1.5 },
+        nonVegMacros: { kcal: 165, protein: 11, carbs: 10, fat: 9, fibre: 1.5 },
         waterBonusMl: 0,
-        notes: 'Slow-digesting casein protein + ALA omega-3 before sleep.'
+        notes: 'Target bedtime 9:45–10:00 PM. Provides additional protein, fibre and healthy fats.'
       }
     ],
     weeklyRotation: [
       { dayIndex: 1, day: 'Monday', short: 'Mon', diet: 'veg', lunch: 'Soy chunks', dinner: 'Paneer', officeDay: false },
       { dayIndex: 2, day: 'Tuesday', short: 'Tue', diet: 'nonveg', lunch: 'Chicken', dinner: 'Fish', officeDay: true },
-      { dayIndex: 3, day: 'Wednesday', short: 'Wed', diet: 'nonveg', lunch: 'Fish', dinner: 'Chicken', officeDay: false },
+      { dayIndex: 3, day: 'Wednesday', short: 'Wed', diet: 'veg', lunch: 'Soy chunks', dinner: 'Paneer', officeDay: false },
       { dayIndex: 4, day: 'Thursday', short: 'Thu', diet: 'nonveg', lunch: 'Chicken', dinner: 'Chicken', officeDay: true },
       { dayIndex: 5, day: 'Friday', short: 'Fri', diet: 'nonveg', lunch: 'Fish', dinner: 'Chicken', officeDay: false },
       { dayIndex: 6, day: 'Saturday', short: 'Sat', diet: 'veg', lunch: 'Soy chunks', dinner: 'Paneer', officeDay: false },
@@ -266,70 +250,102 @@ export function createDefaultPlan() {
     recipes: [
       {
         id: 'breakfast-shake',
-        name: 'Breakfast Shake',
-        time: '7:00 AM',
+        name: 'Post-Workout Oats Shake',
+        time: '8:30 AM',
         frequency: 'Daily',
-        summary: 'Blend everything together. No added sugar, honey or syrup.',
-        estimateNote: '440–470 kcal · 16–18 g P · 58–63 g C · 17–19 g F · 8–9 g fibre',
+        summary: 'Blend everything together. No added sugar and no extra plain milk separately.',
+        estimateNote: '~420 kcal · ~16 g P · ~57 g C · ~15 g F · ~7.5 g fibre',
         ingredients: [
           { id: 'bs-milk', name: 'Toned milk', qty: 250, unit: 'ml' },
           { id: 'bs-oats', name: 'Oats (dry)', qty: 40, unit: 'g' },
-          { id: 'bs-banana', name: 'Banana', qty: 100, unit: 'g' },
-          { id: 'bs-almonds', name: 'Almonds', qty: 10, unit: 'g' },
+          { id: 'bs-banana', name: 'Banana', qty: 90, unit: 'g' },
+          { id: 'bs-almonds', name: 'Almonds', qty: 5, unit: 'g' },
           { id: 'bs-walnuts', name: 'Walnuts', qty: 5, unit: 'g' },
           { id: 'bs-chia', name: 'Chia seeds', qty: 5, unit: 'g' }
         ],
         highlights: [
-          'Sustained morning energy from whole oats',
-          'Includes 20 g of your daily nuts & seeds allowance',
-          'Zero refined sugar, honey or syrup'
+          'Replenishes glycogen & protein right after the 6:00–8:00 AM gym session',
+          'Includes 15 g of your daily nuts & seeds allowance',
+          'Zero added sugar, honey or syrup'
         ]
       },
       {
         id: 'abc-blend',
-        name: 'ABC Blend',
-        time: '9:30 AM',
+        name: 'ABC Juice (Skin-Support)',
+        time: '10:30 AM',
         frequency: 'Daily',
-        summary: 'Blend all ingredients whole with water — do not strain the pulp.',
-        estimateNote: '65–75 kcal · 16–18 g C · ~3 g fibre',
+        summary: 'Blend together and drink without straining. Do not add sugar or honey.',
+        estimateNote: 'Pair with 150 g low-fat paneer (Veg) or 2 whole eggs + 3 egg whites (Non-Veg)',
         ingredients: [
           { id: 'abc-apple', name: 'Apple', qty: 50, unit: 'g' },
           { id: 'abc-beet', name: 'Beetroot', qty: 50, unit: 'g' },
           { id: 'abc-carrot', name: 'Carrot', qty: 50, unit: 'g' },
-          { id: 'abc-water', name: 'Water', qty: 150, unit: 'ml' }
+          { id: 'abc-water', name: 'Water', qty: 125, unit: 'ml' },
+          { id: 'abc-lemon', name: 'Lemon juice (optional)', qty: 5, unit: 'ml' }
         ],
         highlights: [
-          'Carrot supplies beta-carotene',
-          'Beetroot provides dietary nitrates',
-          'Apple supplies polyphenols; retaining pulp preserves fibre',
-          'Nutritious addition — not a liver detox or tanning treatment'
+          'Provides nutrients and antioxidants — retain pulp for fibre',
+          'Does not directly whiten skin or remove tanning',
+          'Daily broad-spectrum SPF 30–50 sunscreen & balanced diet matter most'
         ]
       }
     ],
     nutsAndSeeds: [
-      { id: 'almonds', name: 'Almonds', qty: 10, unit: 'g', nutrients: 'Vitamin E, magnesium', where: '7:00 AM Shake', kcal: 58, protein: 2.1, carbs: 2.2, fat: 5.0, fibre: 1.2 },
-      { id: 'walnuts', name: 'Walnuts', qty: 5, unit: 'g', nutrients: 'Plant omega-3 (ALA)', where: '7:00 AM Shake', kcal: 33, protein: 0.8, carbs: 0.7, fat: 3.3, fibre: 0.3 },
-      { id: 'chia', name: 'Chia seeds', qty: 5, unit: 'g', nutrients: 'Fibre, ALA omega-3', where: '7:00 AM Shake', kcal: 24, protein: 0.8, carbs: 2.1, fat: 1.5, fibre: 1.7 },
-      { id: 'flax', name: 'Flaxseed (ground)', qty: 5, unit: 'g', nutrients: 'Fibre, ALA omega-3', where: '9:15 PM Curd', kcal: 27, protein: 0.9, carbs: 1.4, fat: 2.1, fibre: 1.4 },
-      { id: 'pumpkin', name: 'Pumpkin seeds', qty: 5, unit: 'g', nutrients: 'Zinc, magnesium', where: 'Any meal / snack', kcal: 29, protein: 1.5, carbs: 0.7, fat: 2.5, fibre: 0.3, standalone: true }
+      { id: 'almonds', name: 'Almonds', qty: 5, unit: 'g', nutrients: 'Vitamin E, healthy fats', where: '8:30 AM Shake', kcal: 29, protein: 1.1, carbs: 1.1, fat: 2.5, fibre: 0.6 },
+      { id: 'walnuts', name: 'Walnuts', qty: 5, unit: 'g', nutrients: 'Plant omega-3 (ALA)', where: '8:30 AM Shake', kcal: 33, protein: 0.8, carbs: 0.7, fat: 3.3, fibre: 0.3 },
+      { id: 'chia', name: 'Chia seeds', qty: 5, unit: 'g', nutrients: 'Fibre, ALA omega-3', where: '8:30 AM Shake', kcal: 24, protein: 0.8, carbs: 2.1, fat: 1.5, fibre: 1.7 },
+      { id: 'flax', name: 'Flaxseed (ground)', qty: 5, unit: 'g', nutrients: 'Fibre, ALA omega-3', where: '9:15 PM Curd', kcal: 27, protein: 0.9, carbs: 1.4, fat: 2.1, fibre: 1.4 }
     ],
+    skinSupport: {
+      foods: [
+        { food: 'ABC juice', qty: '1 small unstrained serving' },
+        { food: 'Chia seeds', qty: '5 g daily' },
+        { food: 'Flaxseed', qty: '5 g daily' },
+        { food: 'Almonds', qty: '5 g daily' },
+        { food: 'Walnuts', qty: '5 g daily' },
+        { food: 'Guava / orange / amla', qty: '1 serving daily' },
+        { food: 'Water', qty: '2.5–3.5 L/day' },
+        { food: 'Black coffee', qty: 'Optional, no sugar' }
+      ],
+      reminders: [
+        'Eat vitamin-C-rich fruits regularly.',
+        'Include colourful vegetables in lunch and dinner.',
+        'Avoid frequent sugary drinks and excessive sweets.',
+        'Use broad-spectrum SPF 30–50 sunscreen daily.',
+        'Do not rely on juice or supplements for skin brightening.'
+      ]
+    },
+    budgetPlan: {
+      targetMonthly: '₹5,000 – ₹7,000',
+      prices: [
+        { item: 'Chicken', price: '₹260 / kg' },
+        { item: 'Paneer', price: '₹90 / 200 g' }
+      ],
+      tips: [
+        'Use soy chunks, dal and eggs regularly.',
+        'Buy seasonal fruits and vegetables.',
+        'Purchase chicken in planned quantities.',
+        'Use paneer strategically on vegetarian days.',
+        'Prepare meals at home and measure cooking oil.'
+      ]
+    },
     measurementRules: [
-      { item: 'Rice', rule: 'Measured after cooking' },
-      { item: 'Soy chunks', rule: 'Measured dry' },
-      { item: 'Oats', rule: 'Measured dry' },
-      { item: 'Atta', rule: 'Measured dry' },
-      { item: 'Chicken & fish', rule: 'Measured raw' },
-      { item: 'Dal', rule: 'Measured after cooking' },
-      { item: 'Cooking oil', rule: 'Measured separately (teaspoon/scale)' },
-      { item: 'ABC ingredients', rule: 'Blended whole, never strained' }
+      { item: 'Rice', rule: 'Measured after cooking (120 g)' },
+      { item: 'Soy chunks', rule: 'Measured dry (60–70 g), soak & cook well' },
+      { item: 'Oats', rule: 'Measured dry (40 g)' },
+      { item: 'Atta', rule: 'Measured dry (60 g for 2 medium rotis)' },
+      { item: 'Chicken & fish', rule: 'Measured raw (180 g)' },
+      { item: 'Dal', rule: 'Measured after cooking (100 g)' },
+      { item: 'Cooking oil', rule: 'Measured separately' },
+      { item: 'ABC juice', rule: 'Blended whole, unstrained, no sugar' }
     ],
     micronutrients: [
-      { id: 'calcium', name: 'Calcium', benchmark: '1,000 mg', sources: 'Milk, curd, calcium-set tofu' },
+      { id: 'calcium', name: 'Calcium', benchmark: '1,000 mg', sources: 'Milk, curd, paneer' },
       { id: 'magnesium', name: 'Magnesium', benchmark: '340 mg', sources: 'Oats, nuts, seeds' },
-      { id: 'zinc', name: 'Zinc', benchmark: '11 mg', sources: 'Soy, pumpkin seeds, eggs' },
+      { id: 'zinc', name: 'Zinc', benchmark: '11 mg', sources: 'Soy, eggs, dairy' },
       { id: 'iron', name: 'Iron', benchmark: '19 mg', sources: 'Soy, dal, greens' },
       { id: 'potassium', name: 'Potassium', benchmark: '3,500 mg', sources: 'Banana, vegetables, dal' },
-      { id: 'vit-c', name: 'Vitamin C', benchmark: '80 mg', sources: 'Guava, amla, citrus' },
+      { id: 'vit-c', name: 'Vitamin C', benchmark: '80 mg', sources: 'Guava, orange, amla' },
       { id: 'vit-b12', name: 'Vitamin B12', benchmark: '2.2 mcg', sources: 'Eggs, fish, chicken, dairy' },
       { id: 'vit-d', name: 'Vitamin D', benchmark: '15 mcg', sources: 'Fortified foods, oily fish' },
       { id: 'folate', name: 'Folate', benchmark: '300 mcg', sources: 'Spinach, legumes' },
@@ -337,39 +353,34 @@ export function createDefaultPlan() {
       { id: 'fibre', name: 'Fibre', benchmark: '30–38 g', sources: 'Oats, fruits, vegetables' }
     ],
     liverRules: [
-      { id: 'lr-1', text: 'Avoid alcohol completely.' },
-      { id: 'lr-2', text: 'Avoid sugary drinks and packaged juices.' },
-      { id: 'lr-3', text: 'Minimise sweets, biscuits and bakery products.' },
-      { id: 'lr-4', text: 'Avoid frequent deep-fried foods.' },
-      { id: 'lr-5', text: 'Prefer whole fruits rather than strained juice.' },
-      { id: 'lr-6', text: 'Keep cooking oil strictly measured.' },
-      { id: 'lr-7', text: 'Eat vegetables and legumes daily.' },
-      { id: 'lr-8', text: 'Avoid aggressive crash diets.' },
-      { id: 'lr-9', text: 'Maintain regular exercise and gradual fat loss.' },
-      { id: 'lr-10', text: 'Follow up with your doctor for liver & metabolic health assessments.' }
+      { id: 'lr-1', text: 'Avoid alcohol.' },
+      { id: 'lr-2', text: 'Minimise sugary drinks and added sugar.' },
+      { id: 'lr-3', text: 'Limit deep-fried and highly processed foods.' },
+      { id: 'lr-4', text: 'Prefer whole fruit over large quantities of fruit juice.' },
+      { id: 'lr-5', text: 'Keep ABC juice unsweetened and unstrained.' },
+      { id: 'lr-6', text: 'Avoid crash diets and unverified liver-detox supplements.' },
+      { id: 'lr-7', text: 'Follow up with your clinician for liver & metabolic monitoring.' }
     ],
     supplements: [
-      { id: 'sup-whey', name: 'Whey protein', status: 'Not Required', plan: 'Whole-food protein sources cover the 155 g target.' },
-      { id: 'sup-creatine', name: 'Creatine monohydrate', status: 'Optional (Clearance)', plan: 'Optional 3 g daily after clinician clearance (check liver history & kidney function).' },
-      { id: 'sup-omega3', name: 'Omega-3', status: 'Food First', plan: 'Prefer dietary sources: oily fish, walnuts, chia and flaxseed.' },
-      { id: 'sup-multi', name: 'Multivitamin', status: 'Conditional', plan: 'Only if a dietary gap or deficiency is identified.' },
-      { id: 'sup-vitd', name: 'Vitamin D', status: 'Conditional', plan: 'Supplement if indicated by clinical blood assessment.' }
+      { id: 'sup-omega3', name: 'Omega-3', status: 'Food First', plan: 'Prefer oily fish; discuss supplements with your clinician.' },
+      { id: 'sup-creatine', name: 'Creatine', status: 'Optional (Clearance)', plan: 'Discuss suitability with your clinician before starting, given previous fatty-liver history.' },
+      { id: 'sup-multi', name: 'Multivitamin', status: 'Conditional', plan: 'Only if your diet or clinician indicates a need.' },
+      { id: 'sup-whey', name: 'Whey protein', status: 'Not Required', plan: 'Not included in this plan — whole-food Indian protein sources cover targets.' }
     ],
     officeTips: [
-      'Carry your 10:30 AM protein snack ready to eat.',
-      'Pack your 1:00 PM lunch in a measured meal container.',
-      'Keep your 4:15 PM pre-workout banana & chana accessible.',
-      'Maintain the exact same 2,350 kcal target.',
+      'Carry your 10:30 AM protein snack (paneer / eggs) in a container.',
+      'Pack your 1:00 PM lunch measured to your exact target.',
+      'Keep your 4:30 PM roasted chana + seasonal fruit ready.',
+      'Maintain the same ~2,350 kcal daily target.',
       'Avoid skipping lunch and overeating at dinner.'
     ],
     reviewChecklist: [
-      'Seven-day average body weight trend',
-      'Waist circumference (navel benchmark)',
-      'Belly circumference (fullest point)',
-      'Biceps measurement (flexed)',
-      'Strength progression in key lifts',
-      'Daily protein consistency (155 g)',
-      'Sleep quality (10:30 PM – 6:30 AM)'
+      'Body weight: 3–4 mornings per week (compare weekly averages)',
+      'Waist circumference: once per week',
+      'Belly measurement: once per week',
+      'Progress photos: every 4 weeks',
+      'Gym performance: every workout',
+      'Sleep and recovery: daily'
     ],
     dailyLogs: {},
     workout: createDefaultWorkoutPlan(),
@@ -393,4 +404,3 @@ export function createDefaultPlan() {
     lastSavedAt: new Date().toISOString()
   };
 }
-

@@ -170,7 +170,7 @@ export function renderDashboardView(state, selectedDate, heatmapMode = 'all') {
         <div>
           <div class="office-banner-title">Office Day Protocol Active (10:00 AM – 2:00 PM)</div>
           <div class="office-banner-text">
-            Carry your 10:30 AM protein snack and 1:00 PM lunch container. Keep the 4:15 PM pre-workout ready and hold your exact ${formatNumber(targets.calories)} kcal target.
+            Carry your 10:30 AM protein snack and 1:00 PM lunch container. Keep the 4:30 PM evening snack ready and hold your exact ~${formatNumber(targets.calories)} kcal target.
           </div>
         </div>
       </div>
@@ -516,7 +516,7 @@ export function renderDashboardView(state, selectedDate, heatmapMode = 'all') {
           <textarea
             class="textarea-luxury"
             data-action="day-note"
-            placeholder="Record meal swaps, oil used, digestion, energy before the 5 PM workout, or sleep quality..."
+            placeholder="Record meal swaps, oil used, digestion, energy before the 6 AM workout, or sleep quality..."
           >${esc(log.note || '')}</textarea>
         </div>
       </div>

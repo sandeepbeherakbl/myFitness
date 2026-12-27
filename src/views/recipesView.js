@@ -169,7 +169,7 @@ export function renderRecipesView(state) {
     </section>
 
     <!-- Micronutrient Benchmarks -->
-    <section class="card">
+    <section class="card" style="margin-bottom:24px;">
       <div class="card-header">
         <div>
           <div class="card-label">Planning Benchmarks</div>
@@ -204,6 +204,82 @@ export function renderRecipesView(state) {
       <p style="margin-top:14px; font-size:12px; color:var(--text-muted);">
         These are planning benchmarks. The menu is not guaranteed to meet every micronutrient target without detailed food-composition calculations.
       </p>
+    </section>
+
+    <!-- Skin-Support Nutrition + Budget Planning -->
+    <section class="tables-two-col">
+      ${state.skinSupport ? `
+        <div class="card card-gold">
+          <div class="card-header">
+            <div>
+              <div class="card-label">Daily Habits &amp; Antioxidants</div>
+              <h2 class="card-title">Skin-Support Nutrition</h2>
+            </div>
+            <span class="pill pill-veg">SPF 30–50 Daily</span>
+          </div>
+          <table class="lux-table" style="margin-bottom:14px;">
+            <thead>
+              <tr>
+                <th>Food / Habit</th>
+                <th>Daily Approach</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.skinSupport.foods
+                .map(
+                  (f) => `
+                <tr>
+                  <td>${esc(f.food)}</td>
+                  <td style="color:var(--text-secondary);">${esc(f.qty)}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+          <ul class="highlight-list" style="margin-top:0;">
+            ${state.skinSupport.reminders.map((r) => `<li>${esc(r)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+
+      ${state.budgetPlan ? `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-label">Indian Diet Cost Control</div>
+              <h2 class="card-title">Budget Planning</h2>
+            </div>
+            <span class="pill pill-gold mono">${esc(state.budgetPlan.targetMonthly)} / mo</span>
+          </div>
+          <table class="lux-table" style="margin-bottom:14px;">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Reference Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.budgetPlan.prices
+                .map(
+                  (p) => `
+                <tr>
+                  <td>${esc(p.item)}</td>
+                  <td class="mono" style="color:var(--gold-light);">${esc(p.price)}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+          <ul class="highlight-list" style="margin-top:0;">
+            ${state.budgetPlan.tips.map((t) => `<li>${esc(t)}</li>`).join('')}
+          </ul>
+          <p style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+            Check against actual local prices and your final weekly quantities.
+          </p>
+        </div>
+      ` : ''}
     </section>
   `;
 }

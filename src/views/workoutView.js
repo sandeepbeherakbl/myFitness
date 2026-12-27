@@ -583,7 +583,7 @@ export function renderWorkoutView(state, selectedDate, activeSubTab = 'session',
         <div class="card-header">
           <div>
             <div class="card-label">Structure &amp; Recovery</div>
-            <h2 class="card-title">Daily Routine (6:30 AM – 10:30 PM)</h2>
+            <h2 class="card-title">Daily Routine (5:15 AM – 10:00 PM)</h2>
           </div>
           <span class="pill pill-gold mono">7–9 hrs sleep</span>
         </div>

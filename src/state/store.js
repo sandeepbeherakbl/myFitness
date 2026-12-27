@@ -145,6 +145,35 @@ class Store {
         }
       }
 
+      // Non-destructive v8 -> v9 migration: morning gym (6–8 AM), updated 12-week Indian diet, 3 Veg / 4 Non-Veg, Skin-Support & Budget
+      if ((parsed.schemaVersion || 1) < 9) {
+        merged.meta.phaseSubtitle = def.meta.phaseSubtitle;
+        merged.meta.objective = def.meta.objective;
+        merged.baseline = { ...merged.baseline, ...def.baseline };
+        merged.targets = { ...def.targets };
+        merged.meals = def.meals;
+        merged.weeklyRotation = def.weeklyRotation;
+        merged.recipes = def.recipes;
+        merged.nutsAndSeeds = def.nutsAndSeeds;
+        merged.skinSupport = def.skinSupport;
+        merged.budgetPlan = def.budgetPlan;
+        merged.measurementRules = def.measurementRules;
+        merged.micronutrients = def.micronutrients;
+        merged.liverRules = def.liverRules;
+        merged.supplements = def.supplements;
+        merged.officeTips = def.officeTips;
+        merged.reviewChecklist = def.reviewChecklist;
+        if (merged.workout) {
+          merged.workout.meta.gymTiming = def.workout.meta.gymTiming;
+          merged.workout.dailyRoutine = def.workout.dailyRoutine;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore storage write errors
+        }
+      }
+
       return merged;
     } catch {
       return createDefaultPlan();

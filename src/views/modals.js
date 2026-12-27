@@ -253,7 +253,7 @@ export function renderMealEditorModal(meal, isNew) {
             </div>
             <div class="form-field">
               <label class="form-label" for="meal-time">Time Slot</label>
-              <input id="meal-time" name="time" class="input-luxury mono" required value="${esc(m.time)}" placeholder="e.g., 4:15 PM" />
+              <input id="meal-time" name="time" class="input-luxury mono" required value="${esc(m.time)}" placeholder="e.g., 4:30 PM" />
             </div>
             <div class="form-field">
               <label class="form-label" for="meal-category">Category</label>

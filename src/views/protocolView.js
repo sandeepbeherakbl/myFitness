@@ -143,7 +143,7 @@ export function renderProtocolView(state, selectedDate, heatmapMode = 'all') {
         <div class="card-header">
           <div>
             <div class="card-label">Daily Adherence · ${esc(formatDateShort(selectedDate))}</div>
-            <h2 class="card-title">10 Fatty Liver Nutrition Rules</h2>
+            <h2 class="card-title">${state.liverRules.length} Fatty Liver Considerations</h2>
           </div>
           <span class="pill pill-veg mono">${liverScore} / ${state.liverRules.length}</span>
         </div>

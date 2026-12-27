@@ -178,7 +178,7 @@ export function renderDietView(state, selectedDate, filter = 'all') {
         <div>
           <div class="office-banner-title">Office Day Protocol Active (10:00 AM – 2:00 PM)</div>
           <div class="office-banner-text">
-            Pack your 10:30 AM protein snack and 1:00 PM lunch container. Keep the 4:15 PM pre-workout ready and hold your exact ${formatNumber(targets.calories)} kcal target.
+            Pack your 10:30 AM protein snack and 1:00 PM lunch container. Keep the 4:30 PM evening snack ready and hold your exact ~${formatNumber(targets.calories)} kcal target.
           </div>
         </div>
       </div>
