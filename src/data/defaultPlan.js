@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 export const DEFAULT_START_DATE = '2027-01-04';
 
 import { createDefaultWorkoutPlan } from './defaultWorkout.js';
@@ -163,8 +163,8 @@ export function createDefaultPlan() {
         isWorkout: false,
         officePack: true,
         recipeId: 'abc-blend',
-        vegText: 'ABC juice (50 g apple + 50 g beetroot + 50 g carrot + water) + 150 g low-fat paneer',
-        nonVegText: 'ABC juice (50 g apple + 50 g beetroot + 50 g carrot + water) + 2 whole eggs + 3 egg whites',
+        vegText: '150 g low-fat paneer + ABC juice (50 g each: apple, beetroot, carrot — unstrained)',
+        nonVegText: '2 whole eggs + 3 egg whites + ABC juice (50 g each: apple, beetroot, carrot — unstrained)',
         sameBoth: false,
         vegMacros: { kcal: 335, protein: 29.5, carbs: 25, fat: 13.3, fibre: 4.5 },
         nonVegMacros: { kcal: 295, protein: 25.5, carbs: 18, fat: 10.8, fibre: 3 },

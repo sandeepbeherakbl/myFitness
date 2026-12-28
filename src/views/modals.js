@@ -27,21 +27,34 @@ export function renderMealDetailModal(meal, state, selectedDate) {
     ? state.recipes.find((r) => r.id === meal.recipeId)
     : null;
 
-  const plateItems = linkedRecipe
-    ? linkedRecipe.ingredients.map((i) => ({
-        label: i.name,
-        portion: `${i.qty} ${i.unit}`
-      }))
-    : desc
-        .split('+')
-        .map((part) => part.trim())
-        .filter(Boolean)
-        .map((part) => {
-          // Try splitting leading quantity (e.g. "150–180 g paneer" -> portion + label)
-          const match = part.match(/^([0-9]+(?:[–-][0-9]+)?\s*(?:g|gm|ml|tsp|tbsp|whole|scoop|cup|slice|pcs)?)\s+(.+)$/i);
-          if (match) return { portion: match[1].trim(), label: match[2].trim() };
-          return { portion: 'Portion', label: part };
-        });
+  const parseTextItems = (text) =>
+    text
+      .split('+')
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map((part) => {
+        const match = part.match(/^([0-9]+(?:[–-][0-9]+)?\s*(?:g|gm|ml|tsp|tbsp|whole|scoop|cup|slice|pcs)?)\s+(.+)$/i);
+        if (match) return { portion: match[1].trim(), label: match[2].trim() };
+        return { portion: 'Portion', label: part };
+      });
+
+  let plateItems;
+  if (linkedRecipe && meal.sameBoth) {
+    plateItems = linkedRecipe.ingredients.map((i) => ({
+      label: i.name,
+      portion: `${i.qty} ${i.unit}`
+    }));
+  } else if (linkedRecipe && !meal.sameBoth) {
+    // Show protein addition from Veg/Non-Veg text FIRST, then live recipe ingredients
+    const nonRecipeParts = parseTextItems(desc).filter((it) => !/abc\s*juice|abc\s*blend/i.test(it.label));
+    const recipeParts = linkedRecipe.ingredients.map((i) => ({
+      label: `${i.name} (ABC)`,
+      portion: `${i.qty} ${i.unit}`
+    }));
+    plateItems = [...nonRecipeParts, ...recipeParts];
+  } else {
+    plateItems = parseTextItems(desc);
+  }
 
   const macroKcalSum = Math.max(1, macros.protein * 4 + macros.carbs * 4 + macros.fat * 9);
   const pPct = Math.round(((macros.protein * 4) / macroKcalSum) * 100);

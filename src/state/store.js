@@ -174,6 +174,28 @@ class Store {
         }
       }
 
+      // Non-destructive v9 -> v10 migration: fix 10:30 AM paneer (Veg) / eggs (Non-Veg) ordering & clear stale overrides
+      if ((parsed.schemaVersion || 1) < 10) {
+        const snack = merged.meals.find((m) => m.id === 'skin-protein-meal');
+        const defSnack = def.meals.find((m) => m.id === 'skin-protein-meal');
+        if (snack && defSnack) {
+          snack.vegText = defSnack.vegText;
+          snack.nonVegText = defSnack.nonVegText;
+          snack.sameBoth = false;
+        }
+        Object.values(merged.dailyLogs || {}).forEach((log) => {
+          if (log && log.mealOverrides) {
+            delete log.mealOverrides['skin-protein-meal'];
+            delete log.mealOverrides['protein-snack'];
+          }
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore storage write errors
+        }
+      }
+
       return merged;
     } catch {
       return createDefaultPlan();
